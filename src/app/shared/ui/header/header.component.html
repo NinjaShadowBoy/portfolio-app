@@ -1,7 +1,8 @@
 <div class="header-container">
   <header class="header">
     <!-- Navigation with hamburger for small screens -->
-    <nav class="navigation" aria-label="Primary">
+    <nav class="navigation" aria-label="Primary" (keydown)="onMenuKeydown($event)" (wheel)="onMenuScroll($event)"
+      (touchstart)="onTouchStart($event)" (touchmove)="onTouchMove($event)" (touchend)="onTouchEnd($event)">
       <div class="mobile-nav-controls">
         <!-- Only for visitors whose browser prefers the other language. -->
         @if (suggestLanguage()) {
@@ -24,13 +25,35 @@
         } -->
       </div>
 
-      <!-- Desktop navigation -->
+      <!-- Desktop navigation: console 3D blade rail in Console mode, classic top bar in Classic mode. -->
+      @if (uiVersion.isConsole()) {
+      <div class="menu-wheel-fade">
+        <ul class="menu-wheel">
+          @for (slot of slots(); track slot) {
+          <li class="nav-blade" [attr.data-reel-slot]="slot" [attr.data-nav-index]="mod(slot)"
+            [style.--menu-offset]="menuOffset(slot)" [style.--reel-scale]="reelScale(slot)"
+            [style.--reel-opacity]="reelOpacity(slot)" [style.transform]="bladeTransform(menuOffset(slot))"
+            [style.opacity]="reelOpacity(slot)" [style.z-index]="bladeZIndex(menuOffset(slot))"
+            [class.active]="slot === menuPosition()" [class.distant]="isDistant(slot)"
+            [attr.aria-hidden]="isDistant(slot) ? 'true' : null">
+            <a class="link liquid-glass" [routerLink]="[itemFor(slot).link]"
+              [attr.tabindex]="isDistant(slot) ? -1 : null"
+              [attr.aria-current]="slot === menuPosition() ? 'page' : null" (click)="onBladeClick(slot, $event)">
+              <span>{{ itemFor(slot).label }}</span>
+            </a>
+          </li>
+          }
+        </ul>
+      </div>
+      }
       <ul class="desktop-nav">
-        @for(item of navItems; track item.label) {
-        <li>
-          <a class="link liquid-glass" [routerLink]="[item.link]" routerLinkActive="active"
-            ariaCurrentWhenActive="page">{{ item.label }}</a>
-        </li>
+        @if (uiVersion.isClassic()) {
+          @for (item of navItems; track item.label) {
+          <li>
+            <a class="link liquid-glass" [routerLink]="[item.link]" routerLinkActive="active"
+              ariaCurrentWhenActive="page">{{ item.label }}</a>
+          </li>
+          }
         }
         @if (isAuthenticated() && user()) {
         <li class="login-status">
@@ -41,7 +64,7 @@
           </a>
         </li>
         }
-        @if (isAuthenticated() && isAdmin()) {
+        @if (uiVersion.isClassic() && isAuthenticated() && isAdmin()) {
         <li>
           <a class="link liquid-glass" routerLink="/admin" routerLinkActive="active" ariaCurrentWhenActive="page"
             i18n="Header admin link@@headerAdmin">Admin</a>
@@ -58,7 +81,7 @@
 
         <li class="cv-download-n-theme-group">
           <div class="cv-download-group">
-            <app-cv-menu variant="onBrand" />
+            <app-cv-menu [variant]="uiVersion.isClassic() ? 'onBrand' : 'surface'" />
             <div class="theme-toggle-item">
               <button class="theme-toggle" type="button" (click)="toggleTheme()"
                 [class.dark]="currentTheme() === 'dark'"
@@ -84,10 +107,34 @@
             </div>
           </div>
         </li>
+
+        <li class="ui-version-item">
+          <button
+            class="ui-version-toggle"
+            type="button"
+            (click)="toggleUiVersion($event)"
+            [attr.aria-pressed]="uiVersion.isConsole()"
+            [attr.title]="uiVersion.isConsole() ? 'Switch to classic look' : 'Switch to new look'">
+            <svg class="ui-version-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              @if (uiVersion.isConsole()) {
+                <rect x="3" y="4" width="18" height="4" rx="1.5"></rect>
+                <rect x="3" y="11" width="18" height="9" rx="1.5"></rect>
+              } @else {
+                <polygon points="12,2 21,7 21,17 12,22 3,17 3,7"></polygon>
+                <polyline points="3,7 12,12 21,7"></polyline>
+                <line x1="12" y1="12" x2="12" y2="22"></line>
+              }
+            </svg>
+            @if (uiVersion.isConsole()) {
+              <span i18n="Header switch to classic look@@headerSwitchClassic">Classic UI</span>
+            } @else {
+              <span i18n="Header switch to new look@@headerSwitchNew">New UI</span>
+            }
+          </button>
+        </li>
       </ul>
     </nav>
 
-    <!-- String interpolation for dynmic data -->
     <div class="header-content">
       <div class="site-name" i18n="Header title@@headerTitle">Alex Abena aka <em class="nickname">NinjaShadowBoy</em></div>
     </div>
@@ -97,7 +144,8 @@
     <div class="backdrop" [class.open]="isMenuOpen()" aria-hidden="true" (click)="closeMenu()"></div>
     <div class="sidebar" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu"
       [class.open]="isMenuOpen()" [class.animating]="isAnimating()" [attr.inert]="isMenuOpen() ? null : ''"
-      (keydown)="onSidebarKeydown($event)"
+      (keydown)="onSidebarKeydown($event); onMenuKeydown($event)" (wheel)="onMenuScroll($event)"
+      (touchstart)="onTouchStart($event)" (touchmove)="onTouchMove($event)" (touchend)="onTouchEnd($event)"
       (transitionend)="onSidebarTransitionEnd($event)" (transitioncancel)="onSidebarTransitionEnd($event)">
       <div class="drawer-top">
         @if (isAuthenticated() && user()) {
@@ -136,6 +184,24 @@
           [attr.aria-label]="langAriaLabel">
           <app-flag [lang]="otherLang" class="lang-flag" />
           <span [attr.lang]="otherLang">{{ otherLangName }}</span>
+        </button>
+        <button class="ui-version-toggle drawer-ui-toggle" type="button" (click)="toggleUiVersion($event)"
+          [attr.aria-pressed]="uiVersion.isConsole()">
+          <svg class="ui-version-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            @if (uiVersion.isConsole()) {
+              <rect x="3" y="4" width="18" height="4" rx="1.5"></rect>
+              <rect x="3" y="11" width="18" height="9" rx="1.5"></rect>
+            } @else {
+              <polygon points="12,2 21,7 21,17 12,22 3,17 3,7"></polygon>
+              <polyline points="3,7 12,12 21,7"></polyline>
+              <line x1="12" y1="12" x2="12" y2="22"></line>
+            }
+          </svg>
+          @if (uiVersion.isConsole()) {
+            <span i18n="Header switch to classic look@@headerSwitchClassic">Classic UI</span>
+          } @else {
+            <span i18n="Header switch to new look@@headerSwitchNew">New UI</span>
+          }
         </button>
         <button class="theme-toggle" type="button" (click)="toggleTheme()"
           [class.dark]="currentTheme() === 'dark'"

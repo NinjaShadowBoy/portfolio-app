@@ -3,7 +3,7 @@
   max-width: 1400px;
   margin: 0 auto;
   padding: 1.5rem 1.5rem 0;
-  background: var(--surface-base);
+  background: transparent;
   color: var(--text-primary);
   transition: all var(--motion-duration-normal) var(--motion-ease-out);
 }

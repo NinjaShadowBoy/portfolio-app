@@ -3,7 +3,7 @@
   max-width: 1400px;
   margin: 0 auto;
   padding: 2rem 2rem 0;
-  background: var(--surface-base);
+  background: transparent;
   color: var(--text-primary);
   box-sizing: border-box;
 }

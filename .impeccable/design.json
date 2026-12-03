@@ -1,0 +1,711 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T12:23:00Z",
+  "title": "Design System: Alex Abena Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "primary-cobalt": {
+        "role": "primary",
+        "displayName": "Electric Cobalt (Light)",
+        "cssVar": "--color-primary / --color-primary-500",
+        "theme": "light",
+        "canonical": "#3572ef",
+        "tonalRamp": ["#123374", "#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#3572ef", "#93c5fd", "#eff6ff"]
+      },
+      "primary-cobalt-dark": {
+        "role": "primary",
+        "displayName": "Luminous Cobalt (Dark)",
+        "cssVar": "--color-primary / --color-primary-500",
+        "theme": "dark",
+        "canonical": "#60a5fa",
+        "tonalRamp": ["#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#3b82f6", "#60a5fa", "#bfdbfe", "#eff6ff"]
+      },
+      "blade-active-light": {
+        "role": "primary",
+        "displayName": "Deep Royal Blade (Light)",
+        "cssVar": "--geo-blade-active-bg",
+        "theme": "light",
+        "canonical": "#123374",
+        "tonalRamp": ["oklch(20% 0.08 258)", "#123374", "#1e428a", "#244ea3", "#2f66d6", "#60a5fa", "#bfdbfe", "#eff6ff"]
+      },
+      "blade-active-hover-light": {
+        "role": "primary",
+        "displayName": "Royal Blade Hover (Light)",
+        "cssVar": "--geo-blade-active-hover",
+        "theme": "light",
+        "canonical": "#1e428a",
+        "tonalRamp": ["oklch(20% 0.08 258)", "#123374", "#1e428a", "#244ea3", "#2f66d6", "#60a5fa", "#bfdbfe", "#eff6ff"]
+      },
+      "blade-active-dark": {
+        "role": "primary",
+        "displayName": "Deep Royal Blade (Dark)",
+        "cssVar": "--geo-blade-active-bg",
+        "theme": "dark",
+        "canonical": "#244ea3",
+        "tonalRamp": ["oklch(20% 0.08 258)", "#123374", "#1e428a", "#244ea3", "#2f66d6", "#60a5fa", "#bfdbfe", "#eff6ff"]
+      },
+      "blade-active-hover-dark": {
+        "role": "primary",
+        "displayName": "Royal Blade Hover (Dark)",
+        "cssVar": "--geo-blade-active-hover",
+        "theme": "dark",
+        "canonical": "#2f66d6",
+        "tonalRamp": ["oklch(20% 0.08 258)", "#123374", "#1e428a", "#244ea3", "#2f66d6", "#60a5fa", "#bfdbfe", "#eff6ff"]
+      },
+      "blade-active-text": {
+        "role": "neutral",
+        "displayName": "Blade Active Ink",
+        "cssVar": "--geo-blade-active-text / --geo-header-fg",
+        "theme": "both",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#020617", "#0f172a", "#334155", "#64748b", "#94a3b8", "#cbd5e1", "#f1f5f9", "#ffffff"]
+      },
+      "geo-cobalt-light": {
+        "role": "primary",
+        "displayName": "Geometric Cobalt (Light)",
+        "cssVar": "--geo-cobalt",
+        "theme": "light",
+        "canonical": "#2f66d6",
+        "tonalRamp": ["#123374", "#1e428a", "#244ea3", "#2f66d6", "#3572ef", "#60a5fa", "#93c5fd", "#dbeafe"]
+      },
+      "geo-cobalt-dark": {
+        "role": "primary",
+        "displayName": "Geometric Cobalt (Dark)",
+        "cssVar": "--geo-cobalt",
+        "theme": "dark",
+        "canonical": "#60a5fa",
+        "tonalRamp": ["#123374", "#1e428a", "#244ea3", "#3b82f6", "#60a5fa", "#93c5fd", "#bfdbfe", "#eff6ff"]
+      },
+      "geo-royal-light": {
+        "role": "primary",
+        "displayName": "Geometric Royal (Light)",
+        "cssVar": "--geo-royal",
+        "theme": "light",
+        "canonical": "#244ea3",
+        "tonalRamp": ["#0f1f4a", "#123374", "#1e428a", "#244ea3", "#2f66d6", "#60a5fa", "#93c5fd", "#dbeafe"]
+      },
+      "geo-royal-dark": {
+        "role": "primary",
+        "displayName": "Geometric Royal (Dark)",
+        "cssVar": "--geo-royal",
+        "theme": "dark",
+        "canonical": "#3b82f6",
+        "tonalRamp": ["#0f1f4a", "#1e3a8a", "#244ea3", "#2563eb", "#3b82f6", "#60a5fa", "#bfdbfe", "#eff6ff"]
+      },
+      "geo-ink-light": {
+        "role": "primary",
+        "displayName": "Geometric Ink (Light)",
+        "cssVar": "--geo-ink",
+        "theme": "light",
+        "canonical": "#1e428a",
+        "tonalRamp": ["#0f1f4a", "#123374", "#1e428a", "#244ea3", "#2f66d6", "#60a5fa", "#93c5fd", "#eff6ff"]
+      },
+      "geo-ink-dark": {
+        "role": "primary",
+        "displayName": "Geometric Ink (Dark)",
+        "cssVar": "--geo-ink",
+        "theme": "dark",
+        "canonical": "#93c5fd",
+        "tonalRamp": ["#0f1f4a", "#1e3a8a", "#1d4ed8", "#3b82f6", "#60a5fa", "#93c5fd", "#dbeafe", "#f8fafc"]
+      },
+      "geo-sky-light": {
+        "role": "secondary",
+        "displayName": "Sky Highlight (Light)",
+        "cssVar": "--geo-sky",
+        "theme": "light",
+        "canonical": "#a7e6ff",
+        "tonalRamp": ["oklch(24% 0.06 225)", "oklch(38% 0.09 225)", "oklch(52% 0.11 225)", "oklch(65% 0.12 225)", "#38bdf8", "#7dd3fc", "#a7e6ff", "oklch(96% 0.03 225)"]
+      },
+      "geo-sky-dark": {
+        "role": "secondary",
+        "displayName": "Sky Highlight (Dark)",
+        "cssVar": "--geo-sky",
+        "theme": "dark",
+        "canonical": "#7dd3fc",
+        "tonalRamp": ["oklch(24% 0.06 225)", "oklch(38% 0.09 225)", "oklch(52% 0.11 225)", "oklch(65% 0.12 225)", "#38bdf8", "#7dd3fc", "#a7e6ff", "oklch(96% 0.03 225)"]
+      },
+      "geo-gold": {
+        "role": "secondary",
+        "displayName": "Lock-On Gold",
+        "cssVar": "--geo-gold",
+        "theme": "both",
+        "canonical": "#ffd70d",
+        "tonalRamp": ["oklch(26% 0.06 94)", "oklch(42% 0.10 94)", "oklch(56% 0.14 94)", "oklch(70% 0.16 94)", "oklch(82% 0.17 94)", "#ffd70d", "oklch(92% 0.11 94)", "oklch(97% 0.04 94)"]
+      },
+      "header-dark-start": {
+        "role": "primary",
+        "displayName": "Dark Header Start",
+        "cssVar": "--geo-header-bg (0%)",
+        "theme": "dark",
+        "canonical": "#1e428a",
+        "tonalRamp": ["#0a1533", "#0f1f4a", "#123374", "#1e428a", "#244ea3", "#3b82f6", "#93c5fd", "#eff6ff"]
+      },
+      "header-dark-end": {
+        "role": "primary",
+        "displayName": "Dark Header End",
+        "cssVar": "--geo-header-bg (100%)",
+        "theme": "dark",
+        "canonical": "#0f1f4a",
+        "tonalRamp": ["#060d21", "#0f1f4a", "#123374", "#1e428a", "#244ea3", "#3b82f6", "#93c5fd", "#eff6ff"]
+      },
+      "secondary-violet-light": {
+        "role": "tertiary",
+        "displayName": "Ambient Violet (Light)",
+        "cssVar": "--color-secondary",
+        "theme": "light",
+        "canonical": "#8b5cf6",
+        "tonalRamp": ["oklch(24% 0.11 292)", "oklch(38% 0.16 292)", "#6d28d9", "#7c3aed", "#8b5cf6", "#a78bfa", "#f3e8ff", "#faf5ff"]
+      },
+      "secondary-violet-dark": {
+        "role": "tertiary",
+        "displayName": "Ambient Violet (Dark)",
+        "cssVar": "--color-secondary",
+        "theme": "dark",
+        "canonical": "#a78bfa",
+        "tonalRamp": ["oklch(24% 0.11 292)", "#6d28d9", "#7c3aed", "#8b5cf6", "#a78bfa", "#c4b5fd", "#ddd6fe", "#faf5ff"]
+      },
+      "accent-cyan-light": {
+        "role": "tertiary",
+        "displayName": "Ambient Cyan (Light)",
+        "cssVar": "--color-accent",
+        "theme": "light",
+        "canonical": "#06b6d4",
+        "tonalRamp": ["oklch(24% 0.06 206)", "#0e7490", "#0891b2", "#06b6d4", "#22d3ee", "#67e8f9", "#cffafe", "#ecfeff"]
+      },
+      "accent-cyan-dark": {
+        "role": "tertiary",
+        "displayName": "Ambient Cyan (Dark)",
+        "cssVar": "--color-accent",
+        "theme": "dark",
+        "canonical": "#22d3ee",
+        "tonalRamp": ["oklch(24% 0.06 206)", "#0e7490", "#0891b2", "#06b6d4", "#22d3ee", "#67e8f9", "#a5f3fc", "#ecfeff"]
+      },
+      "success-emerald-light": {
+        "role": "tertiary",
+        "displayName": "Success Emerald (Light)",
+        "cssVar": "--color-success",
+        "theme": "light",
+        "canonical": "#10b981",
+        "tonalRamp": ["#064e3b", "#047857", "#059669", "#10b981", "#34d399", "#a7f3d0", "#d1fae5", "#ecfdf5"]
+      },
+      "success-emerald-dark": {
+        "role": "tertiary",
+        "displayName": "Success Emerald (Dark)",
+        "cssVar": "--color-success",
+        "theme": "dark",
+        "canonical": "#34d399",
+        "tonalRamp": ["#064e3b", "#065f46", "#047857", "#10b981", "#34d399", "#6ee7b7", "#a7f3d0", "#ecfdf5"]
+      },
+      "warning-amber-light": {
+        "role": "tertiary",
+        "displayName": "Warning Amber (Light)",
+        "cssVar": "--color-warning",
+        "theme": "light",
+        "canonical": "#f59e0b",
+        "tonalRamp": ["#78350f", "#b45309", "#d97706", "#f59e0b", "#fbbf24", "#fde68a", "#fef3c7", "#fffbeb"]
+      },
+      "warning-amber-dark": {
+        "role": "tertiary",
+        "displayName": "Warning Amber (Dark)",
+        "cssVar": "--color-warning",
+        "theme": "dark",
+        "canonical": "#fbbf24",
+        "tonalRamp": ["#78350f", "#92400e", "#b45309", "#d97706", "#fbbf24", "#fcd34d", "#fde68a", "#fffbeb"]
+      },
+      "danger-crimson-light": {
+        "role": "tertiary",
+        "displayName": "Danger Crimson (Light)",
+        "cssVar": "--color-danger",
+        "theme": "light",
+        "canonical": "#ef4444",
+        "tonalRamp": ["#7f1d1d", "#b91c1c", "#dc2626", "#ef4444", "#f87171", "#fecaca", "#fee2e2", "#fef2f2"]
+      },
+      "danger-crimson-dark": {
+        "role": "tertiary",
+        "displayName": "Danger Crimson (Dark)",
+        "cssVar": "--color-danger",
+        "theme": "dark",
+        "canonical": "#f87171",
+        "tonalRamp": ["#7f1d1d", "#991b1b", "#b91c1c", "#ef4444", "#f87171", "#fca5a5", "#fecaca", "#fef2f2"]
+      },
+      "surface-base-light": {
+        "role": "neutral",
+        "displayName": "Porcelain Base (Light)",
+        "cssVar": "--surface-base",
+        "theme": "light",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#64748b", "#cbd5e1", "#e2e8f0", "#f8fafc", "#ffffff"]
+      },
+      "surface-sunken-light": {
+        "role": "neutral",
+        "displayName": "Porcelain Sunken (Light)",
+        "cssVar": "--surface-sunken",
+        "theme": "light",
+        "canonical": "#f8fafc",
+        "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#64748b", "#cbd5e1", "#e2e8f0", "#f1f5f9", "#f8fafc"]
+      },
+      "surface-hover-light": {
+        "role": "neutral",
+        "displayName": "Slate Mist Hover (Light)",
+        "cssVar": "--surface-hover",
+        "theme": "light",
+        "canonical": "#f1f5f9",
+        "tonalRamp": ["#0f172a", "#1e293b", "#334155", "#64748b", "#cbd5e1", "#e2e8f0", "#f1f5f9", "#ffffff"]
+      },
+      "surface-base-dark": {
+        "role": "neutral",
+        "displayName": "Nocturnal Ink Base (Dark)",
+        "cssVar": "--surface-base",
+        "theme": "dark",
+        "canonical": "#0f172a",
+        "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#f1f5f9"]
+      },
+      "surface-raised-dark": {
+        "role": "neutral",
+        "displayName": "Raised Slate (Dark)",
+        "cssVar": "--surface-raised",
+        "theme": "dark",
+        "canonical": "#1e293b",
+        "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#f1f5f9"]
+      },
+      "surface-overlay-dark": {
+        "role": "neutral",
+        "displayName": "Overlay Slate (Dark)",
+        "cssVar": "--surface-overlay",
+        "theme": "dark",
+        "canonical": "#334155",
+        "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#f1f5f9"]
+      },
+      "surface-sunken-dark": {
+        "role": "neutral",
+        "displayName": "Abyss Sunken (Dark)",
+        "cssVar": "--surface-sunken",
+        "theme": "dark",
+        "canonical": "#020617",
+        "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#f1f5f9"]
+      },
+      "geo-panel-bg-light": {
+        "role": "neutral",
+        "displayName": "Frosted Porcelain Panel (Light)",
+        "cssVar": "--geo-panel-bg",
+        "theme": "light",
+        "canonical": "rgba(255, 255, 255, 0.82)",
+        "tonalRamp": ["rgba(15, 23, 42, 0.82)", "rgba(51, 65, 85, 0.82)", "rgba(100, 116, 139, 0.82)", "rgba(148, 163, 184, 0.82)", "rgba(203, 213, 225, 0.82)", "rgba(226, 232, 240, 0.82)", "rgba(248, 250, 252, 0.82)", "rgba(255, 255, 255, 0.82)"]
+      },
+      "geo-panel-bg-dark": {
+        "role": "neutral",
+        "displayName": "Frosted Nocturnal Panel (Dark)",
+        "cssVar": "--geo-panel-bg",
+        "theme": "dark",
+        "canonical": "rgba(30, 41, 59, 0.78)",
+        "tonalRamp": ["rgba(2, 6, 23, 0.78)", "rgba(15, 23, 42, 0.78)", "rgba(30, 41, 59, 0.78)", "rgba(51, 65, 85, 0.78)", "rgba(71, 85, 105, 0.78)", "rgba(100, 116, 139, 0.78)", "rgba(148, 163, 184, 0.78)", "rgba(241, 245, 249, 0.78)"]
+      },
+      "geo-hud-border-light": {
+        "role": "neutral",
+        "displayName": "HUD Hairline Border (Light)",
+        "cssVar": "--geo-hud-border",
+        "theme": "light",
+        "canonical": "rgba(30, 66, 138, 0.16)",
+        "tonalRamp": ["rgba(18, 51, 116, 0.45)", "rgba(30, 66, 138, 0.34)", "rgba(30, 66, 138, 0.24)", "rgba(30, 66, 138, 0.16)", "rgba(47, 102, 214, 0.14)", "rgba(96, 165, 250, 0.14)", "rgba(147, 197, 253, 0.16)", "rgba(219, 234, 254, 0.25)"]
+      },
+      "geo-hud-border-dark": {
+        "role": "neutral",
+        "displayName": "HUD Hairline Border (Dark)",
+        "cssVar": "--geo-hud-border",
+        "theme": "dark",
+        "canonical": "rgba(147, 197, 253, 0.18)",
+        "tonalRamp": ["rgba(30, 58, 138, 0.35)", "rgba(37, 99, 235, 0.30)", "rgba(59, 130, 246, 0.26)", "rgba(96, 165, 250, 0.22)", "rgba(147, 197, 253, 0.18)", "rgba(191, 219, 254, 0.22)", "rgba(219, 234, 254, 0.28)", "rgba(239, 246, 255, 0.35)"]
+      },
+      "text-primary-light": {
+        "role": "neutral",
+        "displayName": "Primary Ink (Light)",
+        "cssVar": "--text-primary",
+        "theme": "light",
+        "canonical": "#0f172a",
+        "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#64748b", "#94a3b8", "#cbd5e1", "#f8fafc"]
+      },
+      "text-secondary-light": {
+        "role": "neutral",
+        "displayName": "Secondary Prose Ink (Light)",
+        "cssVar": "--text-secondary",
+        "theme": "light",
+        "canonical": "#334155",
+        "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#64748b", "#94a3b8", "#cbd5e1", "#f8fafc"]
+      },
+      "text-tertiary-light": {
+        "role": "neutral",
+        "displayName": "Tertiary Meta Ink (Light)",
+        "cssVar": "--text-tertiary",
+        "theme": "light",
+        "canonical": "#64748b",
+        "tonalRamp": ["#020617", "#0f172a", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f8fafc"]
+      },
+      "text-placeholder-light": {
+        "role": "neutral",
+        "displayName": "Accessible Placeholder (Light, >= 4.7:1)",
+        "cssVar": "--text-placeholder / --input-placeholder",
+        "theme": "light",
+        "canonical": "#64748b",
+        "tonalRamp": ["#020617", "#0f172a", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#f8fafc"]
+      },
+      "text-primary-dark": {
+        "role": "neutral",
+        "displayName": "Primary Ink (Dark)",
+        "cssVar": "--text-primary",
+        "theme": "dark",
+        "canonical": "#f1f5f9",
+        "tonalRamp": ["#020617", "#0f172a", "#334155", "#64748b", "#94a3b8", "#cbd5e1", "#f1f5f9", "#ffffff"]
+      },
+      "text-secondary-dark": {
+        "role": "neutral",
+        "displayName": "Secondary Prose Ink (Dark)",
+        "cssVar": "--text-secondary",
+        "theme": "dark",
+        "canonical": "#cbd5e1",
+        "tonalRamp": ["#020617", "#0f172a", "#334155", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f8fafc"]
+      },
+      "text-tertiary-dark": {
+        "role": "neutral",
+        "displayName": "Tertiary Meta Ink (Dark)",
+        "cssVar": "--text-tertiary",
+        "theme": "dark",
+        "canonical": "#94a3b8",
+        "tonalRamp": ["#020617", "#0f172a", "#334155", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f8fafc"]
+      },
+      "text-placeholder-dark": {
+        "role": "neutral",
+        "displayName": "Accessible Placeholder (Dark, >= 5.3:1)",
+        "cssVar": "--text-placeholder / --input-placeholder",
+        "theme": "dark",
+        "canonical": "#94a3b8",
+        "tonalRamp": ["#020617", "#0f172a", "#334155", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f8fafc"]
+      },
+      "border-subtle-light": {
+        "role": "neutral",
+        "displayName": "Subtle Hairline (Light)",
+        "cssVar": "--border-subtle",
+        "theme": "light",
+        "canonical": "#f1f5f9",
+        "tonalRamp": ["#0f172a", "#334155", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f1f5f9", "#ffffff"]
+      },
+      "border-default-light": {
+        "role": "neutral",
+        "displayName": "Default Border (Light)",
+        "cssVar": "--border-default",
+        "theme": "light",
+        "canonical": "#e2e8f0",
+        "tonalRamp": ["#0f172a", "#334155", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f1f5f9", "#ffffff"]
+      },
+      "border-emphasis-light": {
+        "role": "neutral",
+        "displayName": "Emphasis Border (Light)",
+        "cssVar": "--border-emphasis",
+        "theme": "light",
+        "canonical": "#cbd5e1",
+        "tonalRamp": ["#0f172a", "#334155", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f1f5f9", "#ffffff"]
+      },
+      "border-default-dark": {
+        "role": "neutral",
+        "displayName": "Default Border (Dark)",
+        "cssVar": "--border-default",
+        "theme": "dark",
+        "canonical": "#334155",
+        "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1"]
+      },
+      "border-emphasis-dark": {
+        "role": "neutral",
+        "displayName": "Emphasis Border (Dark)",
+        "cssVar": "--border-emphasis",
+        "theme": "dark",
+        "canonical": "#475569",
+        "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero greeting on Home first viewport ('Hi, I'm Alex.')."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Primary H1 page headings across Projects, Project Detail, About, Publications, and Contact."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Major Home stage headings (Recent work, Featured Projects, My Arsenal) and diamond-prefixed H2 landmarks."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Narrative prose, project summaries, bio rows, and long-form articles (constrained to 52ch-72ch / 48rem)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase fact keys, featured badges, filter chips, section HUD counters, and tabular telemetry."
+      },
+      "mono": {
+        "displayName": "Monospace",
+        "purpose": "Inline code spans and dual-theme Shiki syntax-highlighted code blocks."
+      }
+    },
+    "clipPaths": [
+      {
+        "name": "--blade-clip",
+        "value": "polygon(var(--blade-skew) 0, 100% 0, calc(100% - var(--blade-skew)) 100%, 0 100%)",
+        "purpose": "Parallelogram silhouette (12px skew) for desktop 3D rail blades, console CTA actions, and scope toggle blades."
+      },
+      {
+        "name": "--clip-chamfer-sm",
+        "value": "polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px))",
+        "purpose": "Small opposing-corner chamfer for chips, search inputs, roster blades, fact tiles, step/cinema buttons, theme toggle, and bio rows."
+      },
+      {
+        "name": "--clip-chamfer-md",
+        "value": "polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 10px 100%, 0 calc(100% - 10px))",
+        "purpose": "Medium opposing-corner chamfer for .geo-panel, project cards, filter toolbar, publication papers, and detail panels."
+      },
+      {
+        "name": "--clip-chamfer-lg",
+        "value": "polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 14px 100%, 0 calc(100% - 14px))",
+        "purpose": "Large opposing-corner chamfer for cinema carousel viewports and the Contact form panel."
+      },
+      {
+        "name": "--clip-star",
+        "value": "polygon(50% 0%, 62% 36%, 100% 36%, 69% 58%, 81% 94%, 50% 72%, 19% 94%, 31% 58%, 0% 36%, 38% 36%)",
+        "purpose": "5-point star marker echoing Ilustration-1-animated.svg, used on the fourth Story Mode chapter pin."
+      }
+    ],
+    "consoleGeometry": [
+      { "name": "--menu-rail-width", "value": "300px", "purpose": "Fixed desktop left console rail width at >= 1024px." },
+      { "name": "--menu-perspective", "value": "820px", "purpose": "3D perspective depth for the endless slot-machine menu wheel." },
+      { "name": "--menu-radius", "value": "190px", "purpose": "Virtual cylinder radius for the console menu wheel." },
+      { "name": "--menu-angle", "value": "-15deg", "purpose": "Per-slot X-axis tilt step on the endless rail." },
+      { "name": "--reel-spin", "value": "-10deg", "purpose": "Per-slot Y-axis turn so moving blades angle subtly toward the right stage." },
+      { "name": "--reel-step", "value": "48px", "purpose": "Vertical translation increment per slot in the 8-step visible fade window." },
+      { "name": "--blade-skew", "value": "12px", "purpose": "Horizontal parallelogram inset for --blade-clip." }
+    ],
+    "shadows": [
+      {
+        "name": "elevation-1",
+        "value": "0 1px 2px 0 rgba(0, 0, 0, 0.03), 0 1px 3px 0 rgba(0, 0, 0, 0.02)",
+        "darkValue": "0 1px 2px 0 rgba(0, 0, 0, 0.4), 0 1px 3px 0 rgba(0, 0, 0, 0.3)",
+        "purpose": "Resting detail panels, arsenal pillars, code blocks, and TOC cards."
+      },
+      {
+        "name": "elevation-2",
+        "value": "0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 4px 8px 0 rgba(0, 0, 0, 0.03)",
+        "darkValue": "0 1px 3px 0 rgba(0, 0, 0, 0.5), 0 4px 8px 0 rgba(0, 0, 0, 0.4)",
+        "purpose": "Story cards, project cards at rest, nav blades, header bar, and contact form."
+      },
+      {
+        "name": "elevation-3",
+        "value": "0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.04)",
+        "darkValue": "0 4px 6px -1px rgba(0, 0, 0, 0.6), 0 10px 15px -3px rgba(0, 0, 0, 0.5)",
+        "purpose": "Hero portrait, featured cinema stage, carousel viewport, and skip link."
+      },
+      {
+        "name": "elevation-4",
+        "value": "0 10px 15px -3px rgba(0, 0, 0, 0.06), 0 20px 25px -5px rgba(0, 0, 0, 0.05)",
+        "darkValue": "0 10px 15px -3px rgba(0, 0, 0, 0.7), 0 20px 25px -5px rgba(0, 0, 0, 0.6)",
+        "purpose": "Hovered project cards, mobile slide-in drawer, and dragged reorder tiles."
+      },
+      {
+        "name": "shadow-primary",
+        "value": "0 4px 14px 0 rgba(53, 114, 239, 0.15)",
+        "darkValue": "0 4px 14px 0 rgba(96, 165, 250, 0.3)",
+        "purpose": "Cobalt glow under active nav blades, primary buttons, and hovered project cards."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 2px var(--color-primary-500)",
+        "purpose": "Standard focus ring on unclipped form inputs and controls."
+      },
+      {
+        "name": "inset-gold-focus",
+        "value": "inset 0 0 0 2px var(--geo-gold)",
+        "purpose": "Clip-path-safe inset focus ring on parallelogram blades and chamfered primary actions."
+      },
+      {
+        "name": "lightbox-stage",
+        "value": "0 20px 60px rgba(0, 0, 0, 0.65)",
+        "purpose": "Fullscreen cinema lightbox image elevation."
+      }
+    ],
+    "motion": [
+      { "name": "ease-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Signature exponential deceleration for console blades, panels, cinema wipes, and timeline tracks." },
+      { "name": "ease-out", "value": "cubic-bezier(0, 0, 0.2, 1)", "purpose": "General deceleration for theme switches, drawers opening, and base hover states." },
+      { "name": "ease-in", "value": "cubic-bezier(0.4, 0, 1, 1)", "purpose": "Mobile drawer exit acceleration (160ms)." },
+      { "name": "ease-spring", "value": "cubic-bezier(0.175, 0.885, 0.32, 1.275)", "purpose": "Sliding thumb micro-overshoot on the sun/moon theme toggle." },
+      { "name": "duration-fast", "value": "150ms (120ms <= 768px)", "purpose": "Border, fill, and ink hover feedback." },
+      { "name": "duration-normal", "value": "300ms (250ms <= 768px)", "purpose": "Panel elevation, theme switch, and card lift transitions." },
+      { "name": "reel-step", "value": "360ms ease-out", "purpose": "3D console rail transform and opacity interpolation between reel positions." },
+      { "name": "illustration-step", "value": "400ms cubic-out (+0.75s SVG time, 600ms pulse latch)", "purpose": "Discrete smooth advance of the frozen Ilustration-1-animated.svg background during scroll or menu gestures." },
+      { "name": "wheel-latch", "value": "300ms", "purpose": "Silence window isolating left-rail and right-stage wheel momentum so neither zone leaks into the other." },
+      { "name": "cinema-wipe", "value": "420ms-460ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Diagonal polygon clip-path reveal on featured stage and project detail screenshots." },
+      { "name": "ring-orbit", "value": "32s linear infinite", "purpose": "Continuous 3D orbital rotation for Arsenal tech pillars (auto-paused on hover, off-screen, or prefers-reduced-motion)." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "480px", "purpose": "Compact phone padding (0.25rem inline) and tightened mobile header typography." },
+      { "name": "lightbox-sm", "value": "600px", "purpose": "Tightened lightbox padding and 44px edge nav arrows." },
+      { "name": "sm", "value": "640px", "purpose": "Single-column project catalog, stacked footer/contact socials, and 2.65rem touch-friendly filter chips." },
+      { "name": "md-story", "value": "720px", "purpose": "Single-column hero, Story Mode card with 2-column bottom fact grid, and stacked bio rows." },
+      { "name": "md-papers", "value": "760px", "purpose": "Single-column publication paper cards with horizontal role/flag aside." },
+      { "name": "md", "value": "768px", "purpose": "Mobile UX rules: 44px --min-touch-target, 16px body/input floor, faster mobile motion tokens." },
+      { "name": "md-footer", "value": "900px", "purpose": "Two-column footer grid with full-span brand row." },
+      { "name": "lg-rail", "value": "1024px", "purpose": "Desktop console threshold: sticky mobile header + drawer (<= 1023px) transitions to fixed 300px 3D left rail (>= 1024px)." },
+      { "name": "xl-stage", "value": "1120px", "purpose": "Cinema Stage Select stacks roster into auto-fit grid; Arsenal switches from 3 to 2 columns." },
+      { "name": "max-container", "value": "1400px", "purpose": "Maximum outer content width for main stage and footer container." }
+    ]
+  },
+  "components": [
+    {
+      "name": "3D Console Nav Blade",
+      "kind": "nav",
+      "refersTo": "nav-blade-active",
+      "description": "Endless Storm-4 parallelogram navigation blades inside the 300px 3D perspective rail with shadow backplate and gold lock-on diamond.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Console navigation\"><ul class=\"ds-wheel\"><li class=\"ds-blade ds-blade--prev\"><a href=\"#home\" class=\"ds-blade-link\"><span class=\"ds-blade-pip\" aria-hidden=\"true\"></span><span>Home</span></a></li><li class=\"ds-blade ds-blade--active\"><a href=\"#projects\" class=\"ds-blade-link\" aria-current=\"page\"><span class=\"ds-blade-pip\" aria-hidden=\"true\"></span><span>Projects</span></a></li><li class=\"ds-blade ds-blade--next\"><a href=\"#publications\" class=\"ds-blade-link\"><span class=\"ds-blade-pip\" aria-hidden=\"true\"></span><span>Publications</span></a></li></ul></nav>",
+      "css": ".ds-rail { width: 260px; padding: 1.25rem 1rem; background: linear-gradient(90deg, var(--glass-bg, rgba(255,255,255,0.75)), rgba(255,255,255,0.45)); font-family: 'Product Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; } .ds-wheel { list-style: none; margin: 0; padding: 0; position: relative; height: 196px; perspective: var(--menu-perspective, 820px); transform-style: preserve-3d; } .ds-blade { position: absolute; top: 50%; left: 0; width: 100%; translate: 0 -50%; transform-style: preserve-3d; transition: transform 360ms ease-out, opacity 360ms ease-out; } .ds-blade--prev { transform: translateY(-48px) rotateX(15deg) rotateY(10deg) scale(1); opacity: 0.92; } .ds-blade--active { transform: translateY(0) rotateX(0deg) rotateY(0deg) scale(1.12); opacity: 1; z-index: 2; } .ds-blade--next { transform: translateY(48px) rotateX(-15deg) rotateY(-10deg) scale(1); opacity: 0.92; } .ds-blade::before { content: ''; position: absolute; inset: 0 0 0 12px; clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); transform: translateZ(-10px) translateY(6px); background: var(--surface-raised, #ffffff); border: 1px solid var(--glass-border, rgba(30,66,138,0.16)); opacity: 0.6; pointer-events: none; } .ds-blade-link { display: flex; align-items: center; gap: 0.65rem; width: calc(100% - 12px); margin-left: 12px; padding: 0.8rem 1.25rem; text-decoration: none; font-weight: 600; color: var(--text-primary, #0f172a); background: var(--glass-bg, rgba(255,255,255,0.82)); border: 1px solid var(--geo-hud-border, rgba(30,66,138,0.16)); clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); box-shadow: var(--elevation-2, 0 4px 8px rgba(0,0,0,0.06)); transition: background-color 150ms cubic-bezier(0.16,1,0.3,1), color 150ms cubic-bezier(0.16,1,0.3,1), border-color 150ms cubic-bezier(0.16,1,0.3,1); } .ds-blade-link:hover { background: var(--surface-hover, #f1f5f9); border-color: var(--color-primary-500, #3572ef); } .ds-blade-link:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--geo-gold, #ffd70d), 0 4px 8px rgba(0,0,0,0.08); } .ds-blade--active .ds-blade-link { background: var(--geo-blade-active-bg, #123374); border-color: var(--geo-blade-active-bg, #123374); color: var(--geo-blade-active-text, #ffffff); box-shadow: var(--shadow-primary, 0 4px 14px rgba(53,114,239,0.2)); } .ds-blade--active .ds-blade-link:hover { background: var(--geo-blade-active-hover, #1e428a); } .ds-blade-pip { width: 7px; height: 7px; flex-shrink: 0; transform: rotate(45deg) scale(0.65); background: var(--border-emphasis, #cbd5e1); transition: transform 240ms cubic-bezier(0.16,1,0.3,1), background-color 240ms cubic-bezier(0.16,1,0.3,1); } .ds-blade--active .ds-blade-pip { background: var(--geo-gold, #ffd70d); transform: rotate(45deg) scale(1.15); }"
+    },
+    {
+      "name": "Chamfered Console Panel",
+      "kind": "card",
+      "refersTo": "geo-panel",
+      "description": "Shared frosted-glass HUD container with asymmetric opposing-corner chamfer and gold diamond section landmark.",
+      "html": "<article class=\"ds-geo-panel\"><h3 class=\"ds-geo-heading\">Architecture Overview</h3><p class=\"ds-geo-copy\">Multi-tenant ERP rebuilt in Go/Gin, Nuxt, and PostgreSQL with a durable agent runtime and hybrid retrieval pipeline.</p></article>",
+      "css": ".ds-geo-panel { position: relative; max-width: 460px; padding: 1.5rem 1.75rem; background: var(--geo-panel-bg, rgba(255,255,255,0.82)); border: 1px solid var(--geo-hud-border, rgba(30,66,138,0.16)); backdrop-filter: blur(12px) saturate(135%); -webkit-backdrop-filter: blur(12px) saturate(135%); clip-path: var(--clip-chamfer-md, polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 10px 100%, 0 calc(100% - 10px))); box-shadow: var(--elevation-2, 0 4px 8px rgba(0,0,0,0.05)); font-family: 'Product Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; transition: border-color 150ms cubic-bezier(0.16,1,0.3,1), box-shadow 300ms cubic-bezier(0.16,1,0.3,1), transform 300ms cubic-bezier(0.16,1,0.3,1); } .ds-geo-panel:hover { border-color: var(--color-primary-500, #3572ef); box-shadow: var(--elevation-3, 0 10px 15px rgba(0,0,0,0.06)); } .ds-geo-heading { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.75rem; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.015em; color: var(--text-primary, #0f172a); } .ds-geo-heading::before { content: ''; width: 8px; height: 8px; background: var(--geo-gold, #ffd70d); transform: rotate(45deg); flex-shrink: 0; } .ds-geo-copy { margin: 0; font-size: 0.98rem; line-height: 1.65; color: var(--text-secondary, #334155); }"
+    },
+    {
+      "name": "Console Blade Primary Action",
+      "kind": "button",
+      "refersTo": "geo-action-primary",
+      "description": "Primary parallelogram CTA blade in deep royal blue with white ink, rightward hover glide, and inset gold focus ring.",
+      "html": "<a href=\"#projects\" class=\"ds-action-primary\"><span>See my projects</span><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\"><path d=\"M5 12h13M13 6l6 6-6 6\" /></svg></a>",
+      "css": ".ds-action-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 2.75rem; padding: 0.65rem 1.5rem; background: var(--geo-blade-active-bg, #123374); color: var(--geo-blade-active-text, #ffffff); border: 1px solid transparent; font-family: 'Product Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.96rem; font-weight: 600; text-decoration: none; cursor: pointer; clip-path: var(--blade-clip, polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%)); transition: background-color 150ms cubic-bezier(0.16,1,0.3,1), transform 240ms cubic-bezier(0.16,1,0.3,1); } .ds-action-primary:hover { background: var(--geo-blade-active-hover, #1e428a); transform: translateX(4px); } .ds-action-primary:active { transform: translateX(1px); } .ds-action-primary:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--geo-gold, #ffd70d); }"
+    },
+    {
+      "name": "Console Blade Secondary Action",
+      "kind": "button",
+      "refersTo": "geo-action-secondary",
+      "description": "Secondary translucent parallelogram CTA blade for paired hero or panel actions.",
+      "html": "<a href=\"#about\" class=\"ds-action-secondary\">About me</a>",
+      "css": ".ds-action-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.65rem 1.5rem; background: var(--geo-panel-bg, rgba(255,255,255,0.82)); color: var(--text-primary, #0f172a); border-top: 1px solid var(--border-emphasis, #cbd5e1); border-bottom: 1px solid var(--border-emphasis, #cbd5e1); border-left: 0; border-right: 0; font-family: 'Product Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 0.96rem; font-weight: 600; text-decoration: none; cursor: pointer; clip-path: var(--blade-clip, polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%)); transition: background-color 150ms cubic-bezier(0.16,1,0.3,1), border-color 150ms cubic-bezier(0.16,1,0.3,1), transform 240ms cubic-bezier(0.16,1,0.3,1); } .ds-action-secondary:hover { background: var(--surface-hover, #f1f5f9); border-color: var(--color-primary-500, #3572ef); transform: translateX(4px); } .ds-action-secondary:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--color-primary-500, #3572ef); }"
+    },
+    {
+      "name": "Story Mode Timeline Chapter Card",
+      "kind": "custom",
+      "refersTo": "story-card",
+      "description": "Four-act Story Mode node track (circle, diamond, triangle, 5-point star) paired with a split chamfered chapter panel and fact tiles.",
+      "html": "<section class=\"ds-story\"><div class=\"ds-story-rail\" role=\"tablist\" aria-label=\"Story chapters\"><div class=\"ds-story-track\" aria-hidden=\"true\"><div class=\"ds-story-fill\"></div></div><button type=\"button\" role=\"tab\" class=\"ds-node ds-node--passed\" aria-selected=\"false\"><span class=\"ds-pin ds-pin--circle\"></span><span>Yaounde</span></button><button type=\"button\" role=\"tab\" class=\"ds-node ds-node--passed\" aria-selected=\"false\"><span class=\"ds-pin ds-pin--square\"></span><span>Ensimag</span></button><button type=\"button\" role=\"tab\" class=\"ds-node ds-node--active\" aria-selected=\"true\"><span class=\"ds-pin ds-pin--triangle\"></span><span>TWMicronics</span></button><button type=\"button\" role=\"tab\" class=\"ds-node\" aria-selected=\"false\"><span class=\"ds-pin ds-pin--star\"></span><span>CERC 2026</span></button></div><article class=\"ds-story-card\"><div class=\"ds-story-body\"><h3 class=\"ds-story-title\">Multi-Tenant ERP &amp; Agent Runtime</h3><p class=\"ds-story-when\">2025 - 2026</p><p class=\"ds-story-text\">Rebuilt core services in Go/Gin and PostgreSQL alongside a durable RAG and tool-calling workflow engine.</p><a href=\"#projects\" class=\"ds-story-cta\"><span>Explore work</span><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\"><path d=\"M5 12h13M13 6l6 6-6 6\" /></svg></a></div><dl class=\"ds-story-facts\"><div class=\"ds-fact\"><dt>Stack</dt><dd>Go · Nuxt · PostgreSQL</dd></div><div class=\"ds-fact\"><dt>Focus</dt><dd>Backend &amp; Agentic AI</dd></div></dl></article></section>",
+      "css": ".ds-story { max-width: 680px; font-family: 'Product Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; } .ds-story-rail { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 1.25rem; padding-top: 0.35rem; } .ds-story-track { position: absolute; top: 1.05rem; left: 12.5%; right: 12.5%; height: 2px; background: var(--border-default, #e2e8f0); } .ds-story-fill { width: 66.6%; height: 100%; background: var(--color-primary-500, #3572ef); } .ds-node { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 0.45rem; background: transparent; border: 0; color: var(--text-tertiary, #64748b); font: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; } .ds-node:hover, .ds-node--active { color: var(--text-primary, #0f172a); } .ds-node--active { font-weight: 700; } .ds-node:focus-visible { outline: 2px solid var(--color-primary-500, #3572ef); outline-offset: 3px; } .ds-pin { width: 20px; height: 20px; background: var(--surface-base, #ffffff); border: 2px solid var(--border-emphasis, #cbd5e1); transition: transform 280ms cubic-bezier(0.16,1,0.3,1), background-color 240ms cubic-bezier(0.16,1,0.3,1); } .ds-pin--circle { border-radius: 50%; } .ds-pin--square { transform: rotate(45deg) scale(0.84); } .ds-pin--triangle { clip-path: polygon(50% 6%, 96% 92%, 4% 92%); border: 0; background: var(--border-emphasis, #cbd5e1); } .ds-pin--star { clip-path: var(--clip-star, polygon(50% 0%, 62% 36%, 100% 36%, 69% 58%, 81% 94%, 50% 72%, 19% 94%, 31% 58%, 0% 36%, 38% 36%)); border: 0; background: var(--border-emphasis, #cbd5e1); } .ds-node--passed .ds-pin { border-color: var(--color-primary-500, #3572ef); background: var(--color-primary-500, #3572ef); } .ds-node--active .ds-pin { border-color: var(--geo-blade-active-bg, #123374); background: var(--geo-gold, #ffd70d); transform: scale(1.2); } .ds-story-card { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(180px, 0.8fr); gap: 1.5rem; align-items: center; padding: 1.5rem 1.75rem; background: var(--geo-panel-bg, rgba(255,255,255,0.82)); border: 1px solid var(--geo-hud-border, rgba(30,66,138,0.16)); clip-path: var(--clip-chamfer-md, polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 10px 100%, 0 calc(100% - 10px))); box-shadow: var(--elevation-2, 0 4px 8px rgba(0,0,0,0.05)); } .ds-story-body { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; } .ds-story-title { margin: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary, #0f172a); } .ds-story-when { margin: 0; font-size: 0.88rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-accent, #2563eb); } .ds-story-text { margin: 0.1rem 0 0.4rem; font-size: 0.96rem; line-height: 1.6; color: var(--text-secondary, #334155); } .ds-story-cta { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.55rem 1.25rem; background: var(--geo-blade-active-bg, #123374); color: var(--geo-blade-active-text, #ffffff); font-size: 0.9rem; font-weight: 600; text-decoration: none; clip-path: var(--blade-clip, polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%)); transition: background-color 150ms cubic-bezier(0.16,1,0.3,1); } .ds-story-cta:hover { background: var(--geo-blade-active-hover, #1e428a); } .ds-story-cta:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--geo-gold, #ffd70d); } .ds-story-facts { display: flex; flex-direction: column; gap: 0.7rem; margin: 0; padding-left: 1.25rem; border-left: 1px solid var(--geo-hud-border, rgba(30,66,138,0.16)); } .ds-fact { padding: 0.7rem 0.9rem; background: var(--surface-sunken, #f8fafc); clip-path: var(--clip-chamfer-sm, polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px))); } .ds-fact dt { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-tertiary, #64748b); } .ds-fact dd { margin: 0.15rem 0 0; font-size: 0.92rem; font-weight: 600; color: var(--text-primary, #0f172a); }"
+    },
+    {
+      "name": "Cinema Stage Select Viewport & Roster Blade",
+      "kind": "custom",
+      "refersTo": "roster-blade-active",
+      "description": "Wide 16:10 chamfered project cinema stage paired with selectable roster blades that slide left and lock on with a gold diamond.",
+      "html": "<div class=\"ds-stage-select\"><article class=\"ds-cinema-stage\"><div class=\"ds-cinema-viewport\"><div class=\"ds-cinema-monogram\" aria-hidden=\"true\">ERP</div><span class=\"ds-cinema-scrim\" aria-hidden=\"true\"></span></div><div class=\"ds-cinema-info\"><div><h3 class=\"ds-cinema-title\">TWMicronics Platform</h3><p class=\"ds-cinema-desc\">Multi-tenant operations suite with durable RAG agent orchestration.</p></div><a href=\"#stage\" class=\"ds-cinema-cta\"><span>Open stage</span><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\"><path d=\"M5 12h13M13 6l6 6-6 6\" /></svg></a></div></article><div class=\"ds-roster\" role=\"tablist\" aria-label=\"Select project\"><button type=\"button\" role=\"tab\" class=\"ds-roster-blade ds-roster-blade--active\" aria-selected=\"true\"><span class=\"ds-roster-thumb\">TW</span><span class=\"ds-roster-meta\"><span class=\"ds-roster-name\">TWMicronics ERP</span><span class=\"ds-roster-stack\">Go · Nuxt · Postgres</span></span><span class=\"ds-roster-pip\" aria-hidden=\"true\"></span></button><button type=\"button\" role=\"tab\" class=\"ds-roster-blade\" aria-selected=\"false\"><span class=\"ds-roster-thumb\">PF</span><span class=\"ds-roster-meta\"><span class=\"ds-roster-name\">Portfolio Engine</span><span class=\"ds-roster-stack\">Angular 22 · Go · OTel</span></span><span class=\"ds-roster-pip\" aria-hidden=\"true\"></span></button></div></div>",
+      "css": ".ds-stage-select { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.9fr); gap: 1rem; align-items: stretch; max-width: 720px; font-family: 'Product Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; } .ds-cinema-stage { display: flex; flex-direction: column; overflow: hidden; background: var(--geo-panel-bg, rgba(255,255,255,0.82)); border: 1px solid var(--geo-hud-border, rgba(30,66,138,0.16)); clip-path: var(--clip-chamfer-md, polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 10px 100%, 0 calc(100% - 10px))); box-shadow: var(--elevation-3, 0 10px 15px rgba(0,0,0,0.06)); } .ds-cinema-viewport { position: relative; aspect-ratio: 16 / 10; background: linear-gradient(135deg, var(--surface-brand, #eff6ff), var(--surface-sunken, #f8fafc)); display: grid; place-items: center; overflow: hidden; } .ds-cinema-monogram { font-size: 2.5rem; font-weight: 700; letter-spacing: 0.08em; color: var(--geo-ink, #1e428a); } .ds-cinema-scrim { position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(to top, rgba(15,23,42,0.34), transparent); } .ds-cinema-info { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.85rem; padding: 1rem 1.15rem; flex-wrap: wrap; } .ds-cinema-title { margin: 0 0 0.2rem; font-size: 1.15rem; font-weight: 700; color: var(--text-primary, #0f172a); } .ds-cinema-desc { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--text-secondary, #334155); } .ds-cinema-cta { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 1.1rem; background: var(--geo-blade-active-bg, #123374); color: var(--geo-blade-active-text, #ffffff); font-size: 0.88rem; font-weight: 600; text-decoration: none; clip-path: var(--blade-clip, polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%)); transition: background-color 150ms cubic-bezier(0.16,1,0.3,1); } .ds-cinema-cta:hover { background: var(--geo-blade-active-hover, #1e428a); } .ds-roster { display: flex; flex-direction: column; gap: 0.65rem; } .ds-roster-blade { flex: 1 1 0; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 0.7rem; padding: 0.65rem 0.85rem 0.65rem 0.65rem; text-align: left; background: var(--geo-panel-bg, rgba(255,255,255,0.82)); border: 1px solid var(--geo-hud-border, rgba(30,66,138,0.16)); color: var(--text-primary, #0f172a); font-family: inherit; cursor: pointer; clip-path: var(--clip-chamfer-sm, polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px))); transition: transform 260ms cubic-bezier(0.16,1,0.3,1), background-color 220ms cubic-bezier(0.16,1,0.3,1), border-color 220ms cubic-bezier(0.16,1,0.3,1); } .ds-roster-blade:hover { border-color: var(--color-primary-500, #3572ef); } .ds-roster-blade:focus-visible { outline: 2px solid var(--color-primary-500, #3572ef); outline-offset: 2px; } .ds-roster-blade--active { background: var(--geo-blade-active-bg, #123374); border-color: var(--geo-blade-active-bg, #123374); color: var(--geo-blade-active-text, #ffffff); transform: translateX(-6px); } .ds-roster-thumb { width: 56px; aspect-ratio: 16 / 10; display: grid; place-items: center; background: var(--surface-sunken, #f8fafc); color: var(--geo-ink, #1e428a); font-size: 0.78rem; font-weight: 700; } .ds-roster-meta { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; } .ds-roster-name { font-size: 0.92rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-roster-stack { font-size: 0.76rem; color: var(--text-tertiary, #64748b); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-roster-blade--active .ds-roster-stack { color: rgba(255,255,255,0.92); } .ds-roster-pip { width: 8px; height: 8px; transform: rotate(45deg); background: var(--border-emphasis, #cbd5e1); transition: transform 260ms cubic-bezier(0.16,1,0.3,1), background-color 220ms cubic-bezier(0.16,1,0.3,1); } .ds-roster-blade--active .ds-roster-pip { background: var(--geo-gold, #ffd70d); transform: rotate(45deg) scale(1.2); }"
+    },
+    {
+      "name": "Chamfered Technology Filter Chip",
+      "kind": "chip",
+      "refersTo": "tech-chip",
+      "description": "Chamfered filter toggle showing technology label and tabular project count, locking to deep royal blue with gold counter when active.",
+      "html": "<div class=\"ds-chip-row\"><button type=\"button\" class=\"ds-tech-chip\" aria-pressed=\"true\">Go <span class=\"ds-tech-count\">6</span></button><button type=\"button\" class=\"ds-tech-chip\" aria-pressed=\"false\">Angular <span class=\"ds-tech-count\">4</span></button></div>",
+      "css": ".ds-chip-row { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; font-family: 'Product Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; } .ds-tech-chip { display: inline-flex; align-items: center; gap: 0.4rem; height: 2.15rem; padding: 0 0.85rem; border: 1px solid var(--border-default, #e2e8f0); background: var(--surface-raised, #ffffff); color: var(--text-secondary, #334155); font: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer; clip-path: var(--clip-chamfer-sm, polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px))); transition: background-color 150ms cubic-bezier(0.16,1,0.3,1), border-color 150ms cubic-bezier(0.16,1,0.3,1), color 150ms cubic-bezier(0.16,1,0.3,1); } .ds-tech-chip:hover { border-color: var(--color-primary-500, #3572ef); color: var(--text-primary, #0f172a); } .ds-tech-chip:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--color-primary-500, #3572ef); } .ds-tech-count { font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--text-tertiary, #64748b); } .ds-tech-chip[aria-pressed='true'] { background: var(--geo-blade-active-bg, #123374); border-color: var(--geo-blade-active-bg, #123374); color: var(--geo-blade-active-text, #ffffff); } .ds-tech-chip[aria-pressed='true'] .ds-tech-count { color: var(--geo-gold, #ffd70d); }"
+    },
+    {
+      "name": "Chamfered Search & Form Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Chamfered search input with leading inline magnifier SVG, WCAG-checked placeholder ink, and cobalt focus ring.",
+      "html": "<div class=\"ds-search\"><svg class=\"ds-search-icon\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"></circle><path d=\"m20 20-3.5-3.5\"></path></svg><input type=\"search\" class=\"ds-search-input\" placeholder=\"Search projects or technologies\" aria-label=\"Search projects\" /></div>",
+      "css": ".ds-search { position: relative; max-width: 340px; font-family: 'Product Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; } .ds-search-icon { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); color: var(--text-tertiary, #64748b); pointer-events: none; z-index: 1; } .ds-search-input { width: 100%; height: 2.75rem; padding: 0 1rem 0 2.6rem; background: var(--input-bg, #ffffff); border: 1px solid var(--input-border, #e2e8f0); color: var(--input-text, #0f172a); caret-color: var(--color-primary-500, #3572ef); font: inherit; font-size: 0.98rem; border-radius: 0; clip-path: var(--clip-chamfer-sm, polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px))); transition: border-color 150ms cubic-bezier(0.16,1,0.3,1), box-shadow 150ms cubic-bezier(0.16,1,0.3,1); } .ds-search-input::placeholder { color: var(--input-placeholder, #64748b); } .ds-search-input:hover { border-color: var(--input-border-hover, #cbd5e1); } .ds-search-input:focus { outline: none; border-color: var(--input-border-focus, #3572ef); box-shadow: var(--focus-ring, 0 0 0 2px #3572ef); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Geometric Console Stage",
+    "overview": "This portfolio treats engineering evaluation like entering an intentional AAA console menu — drawing its spatial poise from PS5, Naruto Shippuden: Ultimate Ninja Storm 4, and Persona 6, while staying demure, luminous, and unmistakably rooted in Alex Abena's cobalt, royal blue, sky, and gold geometry. Every screen carries one clear breath per viewport: an endless 3D parallelogram left rail lets visitors step calmly across sections via scroll, swipe, or arrow keys, while chamfered frosted panels reveal narrative beats and shipped project screenshots without clutter.\n\nBehind the entire application sits Alex's original animated geometric illustration (src/assets/images/Ilustration-1-animated.svg — flowing dark-blue curve, sky-blue circle, gold 5-point star, cobalt rotated square, and deep-blue triangle), preserved completely unmodified as a fixed, full-screen canvas (opacity: 0.62). Rather than looping noisily, the SVG is paused at rest and advances smoothly in discrete 0.75s increments over 400ms (cubic ease-out) whenever the visitor steps the reel, scrolls a beat, or switches a Story Mode chapter. The system refuses generic SaaS bento grids, dense walls of copy, synthetic SVG variants or extra copies of the illustration, and heavy WebGL runtimes that break Lighthouse budgets.",
+    "keyCharacteristics": [
+      "Console Stage Navigation: Fixed 300px desktop 3D slot-machine left rail of endless parallelogram blades turning toward the right, paired with pointer/focus-aware arrow keys and isolated wheel-gesture zones.",
+      "Unmodified Living Canvas: Ilustration-1-animated.svg fixed full-screen behind translucent content (72% ground mix), aligned along the longest viewport axis (270deg landscape, 180deg portrait) and stepped smoothly only on deliberate user gestures.",
+      "Chamfered & Angled Form Language: Parallelogram action blades (12px skew), asymmetric chamfered HUD panels, 45°-rotated gold lock-on diamonds, and 5-point star/triangle/circle/square chapter markers derived directly from the illustration's primitives.",
+      "Dual-Theme Clarity: Automatic and user-toggled Light (:root) and Dark ([data-theme=\"dark\"] + @media (prefers-color-scheme: dark)) palettes with WCAG-verified ink, active blade, and placeholder contrast across both modes.",
+      "Artifacts First: Wide 16:10 / 16:9 chamfered cinema viewports, diagonal slideWipe transitions, fullscreen lightbox with filmstrip, and a game-marketplace project catalog whose backdrop morphs to the hovered or focused project's cover."
+    ],
+    "rules": [
+      {
+        "name": "The Sacred Pigment Rule",
+        "section": "colors",
+        "body": "Never introduce off-brand accent hues. Every interactive chrome surface pulls from cobalt (#3572ef / #60a5fa), royal (#123374 / #244ea3), sky (#a7e6ff / #7dd3fc), and gold (#ffd70d) on slate-neutral grounds."
+      },
+      {
+        "name": "The Deep Royal Blade Rule",
+        "section": "colors",
+        "body": "Active parallelogram blades and primary CTAs use --geo-blade-active-bg (#123374 light / #244ea3 dark) with #ffffff text — never bright sky or yellow fills behind white text — reserving --geo-gold (#ffd70d) exclusively for small lock-on pips, diamond markers, and inset focus rings."
+      },
+      {
+        "name": "The Dark-Scale Inversion Rule",
+        "section": "colors",
+        "body": "Because the dark-mode --color-primary-50..950 ramp inverts luminance (higher numbers are lighter), hover states on links (--text-link-hover) step up to lighter shades (--color-primary-600, #93c5fd) so interactive ink brightens on hover instead of sinking into #0f172a."
+      },
+      {
+        "name": "The Tight Display, Airy Prose Rule",
+        "section": "typography",
+        "body": "Display and page headlines tighten to -0.03em tracking with 1.05-1.1 line-height for punchy console impact; body copy stays untracked (0em) at 1.6-1.7 line-height and never exceeds 72ch (48rem in articles)."
+      },
+      {
+        "name": "The Tabular Telemetry Rule",
+        "section": "typography",
+        "body": "Every numeric counter, date span, file size, and chip count (story-counter, carousel-counter, story-when, tech-count, result-line, paper-size) applies .tabular (font-variant-numeric: tabular-nums) so digits never jitter during chapter or slide transitions."
+      },
+      {
+        "name": "The Isolated Gesture Rule",
+        "section": "layout",
+        "body": "Whichever side (left rail or right main stage) initiates a wheel gesture owns it until 300ms (WHEEL_LATCH_MS) of silence: left wheel steps the endless reel one tab per continuous gesture without scrolling the window; right wheel scrolls normally until the page floor, then a fresh settled gesture turns to the next section without moving the reel. ArrowLeft returns focus to the reel; ArrowRight hands focus to <main>."
+      },
+      {
+        "name": "The One-Breath Viewport Rule",
+        "section": "layout",
+        "body": "Never crowd a viewport with competing grids or dashboards. Each major Home section occupies its own visual breath (padding-block: clamp(2.75rem, 5vw, 4.5rem)), letting the stepped geometric canvas remain legible between stages."
+      },
+      {
+        "name": "The Frosted Aperture Rule",
+        "section": "elevation",
+        "body": "Console panels sit at 78%-82% opacity with blur(12px) saturate(135%) — translucent enough for the fixed geometric SVG shapes to register softly behind them, dense enough to keep every line of ink comfortably above WCAG AA contrast."
+      },
+      {
+        "name": "The Intentional Step Rule",
+        "section": "elevation",
+        "body": "Background motion belongs strictly to user agency: Ilustration-1-animated.svg remains paused at rest and advances smoothly only during a navigation step, chapter change, or scroll gesture — starting immediately during the gesture, never lagging after it ends."
+      },
+      {
+        "name": "The Chamfered Edge Rule",
+        "section": "shapes",
+        "body": "Console chrome and cards use border-radius: 0 combined with --blade-clip or --clip-chamfer-sm/md/lg. Never mix soft pill radii (9999px) onto console blades, HUD panels, or stage cards."
+      },
+      {
+        "name": "The Inset Focus Ring Rule",
+        "section": "shapes",
+        "body": "Because clip-path clips standard CSS outline rings outside the polygon boundary, all clipped interactive blades and buttons draw focus via an inset ring: outline: none; box-shadow: inset 0 0 0 2px var(--geo-gold) (or 3px on hero CTAs; inset 0 0 0 2px var(--color-primary-500) on light-surface filter controls)."
+      }
+    ],
+    "dos": [
+      "Do keep src/assets/images/Ilustration-1-animated.svg completely unmodified as the single fixed, full-screen, gesture-stepped background (opacity: 0.62, object-fit: contain), aligned along the longest viewport axis.",
+      "Do pair active parallelogram blades and primary CTAs with --geo-blade-active-bg (#123374 light / #244ea3 dark) and --geo-blade-active-text (#ffffff), using --geo-gold (#ffd70d) for lock-on pips, diamond landmarks, and inset focus rings.",
+      "Do define every dark-mode token override in both [data-theme=\"dark\"] and @media (prefers-color-scheme: dark) { :root:not([data-theme]) } so explicit and automatic OS themes stay identical.",
+      "Do draw focus rings with box-shadow: inset 0 0 0 2px var(--geo-gold) (or var(--color-primary-500)) on any element using clip-path, because clip-path cuts standard CSS outlines.",
+      "Do transition explicit CSS properties (transform, opacity, background-color, border-color, color, box-shadow) using --motion-ease-expo (cubic-bezier(0.16, 1, 0.3, 1)), and honor @media (prefers-reduced-motion: reduce) on every animation and 3D ring.",
+      "Do apply .tabular (font-variant-numeric: tabular-nums) to counters, dates, file sizes, and filter chip counts, and keep body reading widths within 52ch-72ch (48rem max in articles).",
+      "Do maintain accessible contrast floors across both themes — including --text-placeholder (#64748b light >= 4.7:1 on white, #94a3b8 dark >= 5.3:1 on #1e293b) and .dark-logo inversion for black-ink SVG tech marks on dark surfaces."
+    ],
+    "donts": [
+      "Don't create extra copies, alternate variants, synthetic pips, or looping auto-play states of Ilustration-1-animated.svg.",
+      "Don't regress to generic SaaS bento grids, dense text walls, rounded pill buttons (border-radius: 9999px) on console chrome, or heavy WebGL/3D canvas bundles that violate Lighthouse budgets (FCP < 1800ms, LCP < 2500ms, CLS < 0.1, TBT < 200ms).",
+      "Don't use transition: all, legacy neumorphism (--neu-*), aurora/mesh gradients, or multi-layer .liquid-glass shine/ripple bloat on new components; stick to .geo-panel frosted glass and explicit transitions.",
+      "Don't place backdrop-filter inside the sliding mobile drawer (.sidebar), which forces full-screen main-thread re-rasterization on every frame.",
+      "Don't hardcode brand hex colors (such as #3572ef) directly in component styles when a semantic token (--color-primary-500, --geo-blade-active-bg, --geo-gold) exists.",
+      "Don't let wheel momentum leak between the desktop left rail and the right page pane, or start reel/background animations only after a gesture ends.",
+      "Don't fabricate metrics, testimonials, or unverified claims; every card, fact tile, and project artifact must come from real biographical or API evidence."
+    ]
+  }
+}

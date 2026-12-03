@@ -32,7 +32,7 @@ const FALLBACK_PROJECTS: Project[] = [
     updatedAt: '2026-01-01T00:00:00Z',
     featured: true,
     displayOrder: 0,
-    photoUrls: ['http://localhost:4200/assets/images/2223i141.jpg'],
+    photoUrls: ['assets/images/2223i141.jpg'],
     isExpanded: false,
   },
   {

@@ -1,4 +1,4 @@
-import { Component, LOCALE_ID, computed, inject, input } from '@angular/core';
+import { Component, LOCALE_ID, computed, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Project } from '../../../core/interfaces/project.interface';
 import { CarouselComponent } from '../carousel/carousel.component';
@@ -22,6 +22,15 @@ export class ProjectCardComponent {
   project = input.required<Project>();
   /** Off in a section that already says the projects are featured. */
   showFeaturedBadge = input(true);
+  /** When true, clicking an unselected card previews it in the page showcase instead of navigating away immediately. */
+  selectionMode = input(false);
+  selected = input(false);
+  selectProject = output<Project>();
+
+  onCardClick(): void {
+    if (!this.selectionMode()) return;
+    this.selectProject.emit(this.project());
+  }
 
   private readonly locale = inject(LOCALE_ID);
 

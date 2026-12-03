@@ -3,6 +3,42 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  isolation: isolate;
+}
+
+/* Continuous page wash across BOTH the left rail and the right pane in console mode,
+   so there is never a hard tonal cut where the sidebar meets the main content. */
+:host(.ui-console)::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--surface-base) 74%, transparent);
+  pointer-events: none;
+  transition: background-color var(--motion-duration-normal) var(--motion-ease-out);
+}
+
+.site-background {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 100vh;
+  height: 100vw;
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
+  transform: translate(-50%, -50%) rotate(270deg);
+  opacity: 0.62;
+  z-index: -2;
+  pointer-events: none;
+}
+
+@media (orientation: portrait) {
+  .site-background {
+    width: 100vw;
+    height: 100vh;
+    transform: translate(-50%, -50%) rotate(180deg);
+  }
 }
 
 .main-content {
@@ -11,7 +47,7 @@
      in the viewport first and then jumps down (layout shift). */
   min-height: 100vh;
   width: 100%;
-  background: var(--glass-noise);
+  background: transparent;
   color: var(--text-primary);
   flex: 1;
   transition: background-color var(--motion-duration-normal)
@@ -19,9 +55,19 @@
     color var(--motion-duration-normal) var(--motion-ease-out);
 }
 
+:host(.ui-classic) .main-content {
+  background: var(--glass-noise);
+}
+
 /* Focus lands here from the skip link; the outline would frame the whole page. */
 .main-content:focus {
   outline: none;
+}
+
+/* Keyboard hand-off from the menu needs a visible, unobtrusive landing spot. */
+.main-content:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: -2px;
 }
 
 /* Hidden until it takes keyboard focus. */
@@ -64,8 +110,19 @@
 
 /* Print optimizations */
 @media print {
+  :host {
+    padding-left: 0;
+  }
+
   .main-content {
     max-width: none;
     padding: 0;
+  }
+}
+
+/* On large screens the console menu is a fixed left rail; make room for it. */
+@media (min-width: 1024px) {
+  :host(.ui-console) {
+    padding-left: var(--menu-rail-width);
   }
 }

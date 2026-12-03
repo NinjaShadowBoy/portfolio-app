@@ -1,3 +1,14 @@
+@if (uiVersion.isConsole()) {
+<object
+  #background
+  class="site-background"
+  data="assets/images/Ilustration-1-animated.svg"
+  type="image/svg+xml"
+  aria-hidden="true"
+  tabindex="-1"
+  (load)="onIllustrationLoad($event)"
+></object>
+}
 <a class="skip-link" href="#main-content" (click)="skipToMain($event)" i18n="Skip link@@skipToContent">Skip to content</a>
 <app-header />
 <app-breadcrumb />
@@ -14,5 +25,12 @@
     @defer (on immediate) {
       <app-chat-pane />
     }
+  }
+}
+@if (uiVersion.isTransitioning()) {
+  @if (uiVersion.usesFallbackCurtain()) {
+    <div class="ui-morph-curtain" aria-hidden="true"></div>
+  } @else {
+    <div class="ui-morph-portal" aria-hidden="true"></div>
   }
 }

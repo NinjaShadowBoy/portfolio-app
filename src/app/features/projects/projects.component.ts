@@ -1,9 +1,17 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
+import { Component, ElementRef, LOCALE_ID, computed, inject, signal, viewChild } from '@angular/core';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { ProjectDataService } from '../../core/services/project-data.service';
-import { ProjectFilters } from '../../core/interfaces/project.interface';
+import { Project, ProjectFilters } from '../../core/interfaces/project.interface';
+import { cloudinaryUrl } from '../../core/utils/cloudinary';
+import { projectText } from '../../core/utils/project-locale';
+import { paperForProject } from '../articles/publications';
 import { ProjectCardComponent } from '../../shared/ui/project-card/project-card.component';
-import { TECH_CATEGORIES, TechCategory, TechnologiesService } from '../../core/services/technologies.service';
+import { CarouselComponent } from '../../shared/ui/carousel/carousel.component';
+import { TechTagsComponent } from '../../shared/ui/tech-tags/tech-tags.component';
+import { ProjectLinksComponent, presentLink } from '../../shared/ui/project-links/project-links.component';
+import { DARK_LOGOS, TECH_CATEGORIES, TechCategory, TechnologiesService } from '../../core/services/technologies.service';
+import { UiVersionService } from '../../core/services/ui-version.service';
 
 /** Technologies shown before "More", the most used first; selected ones always show. */
 const VISIBLE_TECH = 10;
@@ -18,16 +26,31 @@ const CATEGORY_LABELS: Record<TechCategory, string> = {
   other: $localize`:Projects tech group other@@projectsTechGroupOther:Other`,
 };
 
-/** Filterable projects list. Filter state lives in {@link ProjectDataService}. */
+/** Filterable projects catalog with a store-style top gallery showcase. Filter state lives in {@link ProjectDataService}. */
 @Component({
   selector: 'app-projects',
-  imports: [ProjectCardComponent, NgTemplateOutlet],
+  imports: [
+    ProjectCardComponent,
+    CarouselComponent,
+    TechTagsComponent,
+    ProjectLinksComponent,
+    RouterLink,
+    NgTemplateOutlet,
+  ],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.css',
+  host: {
+    '[class.ui-console]': 'uiVersion.isConsole()',
+    '[class.ui-classic]': 'uiVersion.isClassic()',
+  },
 })
 export class ProjectsComponent {
-  private projectService = inject(ProjectDataService);
-  private techService = inject(TechnologiesService);
+  private readonly projectService = inject(ProjectDataService);
+  private readonly techService = inject(TechnologiesService);
+  private readonly locale = inject(LOCALE_ID);
+  private readonly document = inject(DOCUMENT);
+  readonly uiVersion = inject(UiVersionService);
+  private readonly showcaseRef = viewChild<ElementRef<HTMLElement>>('showcaseEl');
 
   readonly projects = this.projectService.filteredProjects;
   readonly totalProjects = this.projectService.projects;
@@ -35,6 +58,92 @@ export class ProjectsComponent {
   readonly isLoading = this.projectService.isLoading;
 
   readonly showAllTech = signal(false);
+  readonly activeProject = signal<Project | null>(null);
+  private readonly hoveredProject = signal<Project | null>(null);
+  private readonly showcasePhoto = signal<string | null>(null);
+
+  /** Currently showcased project at the top of the page, falling back to the first visible project. */
+  readonly showcaseProject = computed<Project | null>(() => {
+    const visible = this.projects();
+    const active = this.activeProject();
+    return (active && visible.includes(active) ? active : visible[0]) ?? null;
+  });
+
+  readonly showcaseCopy = computed(() => {
+    const project = this.showcaseProject();
+    return project ? projectText(project, this.locale) : { description: '', period: null };
+  });
+
+  readonly showcasePaper = computed(() => {
+    const project = this.showcaseProject();
+    return project ? paperForProject(project.name) : null;
+  });
+
+  readonly showcaseHasLinks = computed(() => {
+    const project = this.showcaseProject();
+    if (!project) return false;
+    return (
+      presentLink(project.githubLink) !== null ||
+      presentLink(project.demoLink) !== null ||
+      this.showcasePaper() !== null
+    );
+  });
+
+  readonly showcaseMonogram = computed(() => {
+    const name = this.showcaseProject()?.name ?? '';
+    return (
+      name
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((w) => w[0]?.toUpperCase() ?? '')
+        .join('') || 'AA'
+    );
+  });
+
+  /** The hovered card cover or active showcase screenshot drives the atmospheric backdrop. */
+  readonly backdropUrl = computed<string | null>(() => {
+    const visible = this.projects();
+    const hovered = this.hoveredProject();
+    if (hovered && visible.includes(hovered)) {
+      const hoverRaw = hovered.photoUrls[0];
+      if (hoverRaw) return cloudinaryUrl(hoverRaw, 1200);
+    }
+    const project = this.showcaseProject();
+    if (!project) return null;
+    const chosen = this.showcasePhoto();
+    const raw = chosen && project.photoUrls.includes(chosen) ? chosen : project.photoUrls[0];
+    return raw ? cloudinaryUrl(raw, 1200) : null;
+  });
+
+  /** CSS custom property value; quotes are escaped so the URL stays inside the string. */
+  readonly backdropImage = computed(() => {
+    const url = this.backdropUrl();
+    return url ? `url("${url.replace(/"/g, '\\"')}")` : 'none';
+  });
+
+  previewProject(project: Project | null): void {
+    this.hoveredProject.set(project);
+  }
+
+  selectProject(project: Project, focusShowcase = false): void {
+    const changed = this.activeProject()?.id !== project.id;
+    this.activeProject.set(project);
+    this.hoveredProject.set(null);
+    if (changed) {
+      this.showcasePhoto.set(project.photoUrls[0] ?? null);
+    }
+    if (focusShowcase) {
+      this.document.defaultView?.dispatchEvent(new CustomEvent('menu-step'));
+      const el = this.showcaseRef()?.nativeElement;
+      const reduced = this.document.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      el?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+
+  onShowcasePhotoChange(url: string | null): void {
+    this.showcasePhoto.set(url);
+  }
 
   /** Every technology with its project count, most used first. */
   readonly techOptions = computed(() => {
@@ -103,6 +212,10 @@ export class ProjectsComponent {
 
   markLogoFailed(name: string): void {
     this.failedLogos.update((set) => new Set(set).add(name));
+  }
+
+  isDarkLogo(name: string): boolean {
+    return DARK_LOGOS.has(name.toLowerCase());
   }
 
   resetFilters(): void {

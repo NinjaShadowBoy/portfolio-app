@@ -64,6 +64,17 @@ describe('HomeComponent', () => {
     expect(photo.getAttribute('fetchpriority')).toBe('high');
   });
 
+  it('lets the shell own the animated background', () => {
+    const hero = el().querySelector('.hero-section') as HTMLElement;
+    expect(hero).toBeTruthy();
+    expect(hero.querySelector('.hero-illustration')).toBeNull();
+    // jsdom cannot resolve var() in computed styles, so inspect the injected component CSS.
+    const css = Array.from(document.head.querySelectorAll('style'))
+      .map((style) => style.textContent ?? '')
+      .join('\n');
+    expect(css).not.toContain('Ilustration-1-animated.svg');
+  });
+
   it('pauses the rings while the arsenal section is off-screen', async () => {
     const [observer] = FakeIntersectionObserver.instances;
     expect(observer.observed).toEqual([arsenal()]);

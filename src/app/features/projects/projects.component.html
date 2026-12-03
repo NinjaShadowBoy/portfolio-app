@@ -1,10 +1,80 @@
-<div class="projects-container">
+<div class="projects-container" [style.--backdrop-image]="uiVersion.isConsole() ? backdropImage() : 'none'">
+  @if (uiVersion.isConsole()) {
+  <div class="projects-backdrop" aria-hidden="true"></div>
+  }
   <header class="projects-header">
     <h1 i18n="Projects page heading@@projectsHeading">Projects</h1>
+    @if (uiVersion.isConsole()) {
     <p class="projects-intro" i18n="Projects page intro@@projectsIntro">
+      Things I've built, from C games to multi-service platforms. Select a project to inspect its gallery above, or filter by technology.
+    </p>
+    } @else {
+    <p class="projects-intro" i18n="Projects classic page intro@@projectsClassicIntro">
       Things I've built, from C games to multi-service platforms. Search, or pick technologies to narrow the list.
     </p>
+    }
   </header>
+
+  @if (uiVersion.isConsole() && !isLoading() && showcaseProject(); as showcase) {
+  <section #showcaseEl class="project-showcase geo-panel" aria-labelledby="showcase-title">
+    <div class="showcase-media">
+      @if (showcase.photoUrls.length > 0) {
+      <app-carousel
+        [photoUrls]="showcase.photoUrls"
+        [projectName]="showcase.name"
+        [fullscreen]="true"
+        loading="eager"
+        sizes="(max-width: 960px) 100vw, 720px"
+        (activeUrlChange)="onShowcasePhotoChange($event)" />
+      } @else {
+      <div class="showcase-placeholder" aria-hidden="true">
+        <span>{{ showcaseMonogram() }}</span>
+      </div>
+      }
+    </div>
+
+    <div class="showcase-details">
+      <h2 id="showcase-title" class="showcase-title">
+        <a [routerLink]="['/projects', showcase.id]">{{ showcase.name }}</a>
+      </h2>
+
+      @if (showcase.featured || showcaseCopy().period) {
+      <div class="showcase-head">
+        @if (showcase.featured) {
+        <span class="showcase-badge" i18n="Project card featured badge@@projectCardFeatured">Featured</span>
+        }
+        @if (showcaseCopy().period; as period) {
+        <span class="showcase-period tabular">{{ period }}</span>
+        }
+      </div>
+      }
+
+      @if (showcaseCopy().description) {
+      <p class="showcase-desc">{{ showcaseCopy().description }}</p>
+      }
+
+      @if (showcase.technologies.length) {
+      <app-tech-tags class="showcase-tags" variant="outline" [links]="false" [technologies]="showcase.technologies" />
+      }
+
+      <div class="showcase-actions">
+        <a class="geo-action geo-action--primary" [routerLink]="['/projects', showcase.id]">
+          <span i18n="Projects showcase view details@@projectsShowcaseOpen">View full project</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+            <path d="M5 12h13M13 6l6 6-6 6" />
+          </svg>
+        </a>
+        @if (showcaseHasLinks()) {
+        <app-project-links
+          [githubLink]="showcase.githubLink"
+          [demoLink]="showcase.demoLink"
+          [paperLink]="showcasePaper()"
+          [projectName]="showcase.name" />
+        }
+      </div>
+    </div>
+  </section>
+  }
 
   <div class="toolbar">
     <div class="toolbar-row">
@@ -74,7 +144,7 @@
     <ng-template #chip let-tech>
       <button type="button" class="tech-chip" [attr.aria-pressed]="tech.selected" (click)="toggleTech(tech.name)">
         @if (tech.logo && !failedLogos().has(tech.name)) {
-        <img class="tech-logo" [src]="tech.logo" alt="" width="16" height="16" loading="lazy" decoding="async"
+        <img class="tech-logo" [class.dark-logo]="!tech.selected && isDarkLogo(tech.name)" [src]="tech.logo" alt="" width="16" height="16" loading="lazy" decoding="async"
           (error)="markLogoFailed(tech.name)" />
         }
         {{ tech.name }}<span class="tech-count" aria-hidden="true">{{ tech.count }}</span>
@@ -98,7 +168,14 @@
   } @else {
   <div class="projects-grid">
     @for (project of projects(); track project.id) {
-    <app-project-card [project]="project" />
+    <app-project-card
+      [project]="project"
+      [selectionMode]="uiVersion.isConsole()"
+      [selected]="uiVersion.isConsole() && showcaseProject()?.id === project.id"
+      (mouseenter)="uiVersion.isConsole() && previewProject(project)"
+      (mouseleave)="uiVersion.isConsole() && previewProject(null)"
+      (focusin)="uiVersion.isConsole() && previewProject(project)"
+      (selectProject)="selectProject($event, true)" />
     } @empty {
     <div class="no-results">
       <h2 i18n="Projects no results heading@@projectsNoResults">No projects match</h2>

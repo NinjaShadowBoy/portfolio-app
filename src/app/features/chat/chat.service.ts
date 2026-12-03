@@ -139,7 +139,12 @@ export class ChatService {
     if (!this.isBrowser) return;
     // Leaving the site ends the answer; closing the pane does not call stop().
     window.addEventListener('pagehide', () => this.stop());
-    effect(() => this.persist(this.messagesSignal()));
+    // Write the conversation when no answer is streaming: after a send's
+    // first update, on done, error, stop and clear. Not once per token.
+    effect(() => {
+      const messages = this.messagesSignal();
+      if (this.statusSignal() !== 'streaming') this.persist(messages);
+    });
   }
 
   /** Sends one turn. The last six messages are what the server forwards to the model. */
@@ -205,6 +210,8 @@ export class ChatService {
     controller?.abort();
     this.toolStatusSignal.set(null);
     if (this.statusSignal() === 'streaming') this.statusSignal.set('idle');
+    // Write now: on pagehide the effect may never get to run.
+    if (this.isBrowser) this.persist(this.messagesSignal());
   }
 
   /** Starts over: aborts, empties the conversation and the stored copy. */
@@ -213,7 +220,6 @@ export class ChatService {
     this.retryAfterSignal.set(null);
     this.messagesSignal.set([]);
     this.statusSignal.set('idle');
-    this.toolStatusSignal.set(null);
   }
 
   private handleEvent(event: SseEvent): void {

@@ -1,4 +1,4 @@
-<article class="project-card" [class.featured]="project().featured">
+<article class="project-card" [class.featured]="project().featured" [class.selected]="selected()">
   <div class="card-media">
     @if (hasPhotos()) {
     <app-carousel [photoUrls]="project().photoUrls" [projectName]="project().name" [fullscreen]="false"
@@ -8,9 +8,13 @@
       <span class="card-monogram">{{ monogram() }}</span>
     </div>
     }
-    <!-- Pointer-only twin of the title link, so a tap on the image opens the project.
-         Hidden from assistive tech and the tab order: the title link is the real one. -->
+    <!-- Pointer-only twin of the title control, so a tap on the image opens or selects the project.
+         Hidden from assistive tech and the tab order: the title control is the real one. -->
+    @if (selectionMode()) {
+    <button type="button" class="card-media-link" (click)="onCardClick()" tabindex="-1" aria-hidden="true"></button>
+    } @else {
     <a class="card-media-link" [routerLink]="['/projects', project().id]" tabindex="-1" aria-hidden="true"></a>
+    }
     @if (project().featured && showFeaturedBadge()) {
     <span class="featured-badge" i18n="Project card featured badge@@projectCardFeatured">Featured</span>
     }
@@ -18,7 +22,11 @@
 
   <div class="card-body">
     <h3 class="card-title">
+      @if (selectionMode()) {
+      <button type="button" class="card-link" (click)="onCardClick()">{{ project().name }}</button>
+      } @else {
       <a class="card-link" [routerLink]="['/projects', project().id]">{{ project().name }}</a>
+      }
     </h3>
     @if (description()) {
     <p class="card-description">{{ description() }}</p>

@@ -1,5 +1,3 @@
-/* Carousel: one fixed-ratio box with every control overlaid inside it, so a
-   slide change or the photo count never changes the carousel's height. */
 :host {
   display: block;
 }
@@ -7,17 +5,23 @@
 .carousel-container {
   position: relative;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
 }
 
 .carousel-main {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 12px;
   overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--elevation-2);
+  border: 1px solid var(--geo-hud-border);
   background: var(--surface-sunken);
+  box-shadow: var(--elevation-3);
+}
+
+.carousel-cinema .carousel-main {
+  clip-path: var(--clip-chamfer-lg);
 }
 
 .carousel-image {
@@ -25,8 +29,20 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 1;
-  transition: opacity var(--motion-duration-normal) var(--motion-ease-out);
+  animation: slideWipe 420ms var(--motion-ease-expo) both;
+}
+
+@keyframes slideWipe {
+  from {
+    opacity: 0.25;
+    clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    transform: scale(1);
+  }
 }
 
 .carousel-image.zoomable {
@@ -38,95 +54,115 @@
   box-shadow: inset 0 0 0 3px var(--border-focus);
 }
 
-/* On-photo controls: dark translucent chrome that reads on any image. One-off
-   literals, as on the lightbox overlay; no theme token covers on-photo UI. */
+.cinema-expand-btn {
+  position: absolute;
+  top: 0.85rem;
+  right: 1.85rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 23, 42, 0.65);
+  color: #ffffff;
+  cursor: pointer;
+  clip-path: var(--clip-chamfer-sm);
+  transition: background-color var(--motion-duration-fast) var(--motion-ease-expo),
+    border-color var(--motion-duration-fast) var(--motion-ease-expo);
+}
+
+.cinema-expand-btn:hover {
+  background: var(--geo-blade-active-hover);
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
 .carousel-button {
   position: absolute;
   top: 50%;
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
   padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.45);
-  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(15, 23, 42, 0.68);
+  color: #ffffff;
   cursor: pointer;
   opacity: 0;
   transform: translateY(-50%);
-  transition:
-    opacity var(--motion-duration-fast) var(--motion-ease-out),
-    background var(--motion-duration-fast) var(--motion-ease-out);
+  clip-path: var(--clip-chamfer-sm);
+  transition: opacity var(--motion-duration-fast) var(--motion-ease-expo),
+    background-color var(--motion-duration-fast) var(--motion-ease-expo),
+    border-color var(--motion-duration-fast) var(--motion-ease-expo);
 }
 
-.carousel-button-prev { left: 0.5rem; }
-.carousel-button-next { right: 0.5rem; }
+.carousel-button-prev { left: 0.75rem; }
+.carousel-button-next { right: 0.75rem; }
 
 .carousel-container:hover .carousel-button,
-.carousel-container:focus-within .carousel-button {
+.carousel-container:focus-within .carousel-button,
+.carousel-cinema .carousel-button {
   opacity: 1;
 }
 
 .carousel-button:hover {
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--geo-blade-active-hover);
+  border-color: rgba(255, 255, 255, 0.65);
 }
 
 .carousel-button:focus-visible,
-.indicator-dot:focus-visible {
-  outline: 2px solid #fff;
+.indicator-dot:focus-visible,
+.filmstrip-item:focus-visible,
+.cinema-expand-btn:focus-visible {
+  outline: 2px solid var(--geo-gold);
   outline-offset: 2px;
 }
 
-/* Touch screens have no hover: keep the arrows visible. */
 @media (hover: none) {
   .carousel-button { opacity: 1; }
 }
 
-/* The global mobile rule in styles.css gives every button large padding and a
-   44px min-height; these overlay controls size themselves. */
 @media (max-width: 768px) {
   .carousel-button,
-  .indicator-dot {
+  .indicator-dot,
+  .cinema-expand-btn {
     min-height: 0;
     padding: 0 !important;
   }
-
-  .carousel-button {
-    width: 2.75rem;
-    height: 2.75rem;
-  }
 }
 
-/* Touch: 44px dots do not fit a card with eight photos, so the arrows (44px)
-   do the navigating and a counter replaces the dots. */
-.carousel-counter {
-  display: none;
+.carousel-counter { display: none; }
+
+.carousel-counter--always {
+  position: absolute;
+  bottom: 0.85rem;
+  right: 0.95rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  background: rgba(15, 23, 42, 0.74);
+  border: 1px solid rgba(167, 230, 255, 0.25);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  clip-path: var(--clip-chamfer-sm);
 }
 
 @media (pointer: coarse) {
-  .carousel-indicators {
-    display: none;
-  }
-
-  .carousel-button {
-    width: 2.75rem;
-    height: 2.75rem;
-  }
-
-  .carousel-counter {
+  .carousel-indicators { display: none; }
+  .carousel-counter:not(.carousel-counter--always) {
     position: absolute;
     bottom: 0.6rem;
     left: 50%;
     z-index: 2;
     display: block;
     padding: 0.15rem 0.6rem;
-    border-radius: 999px;
-    background: rgba(0, 0, 0, 0.55);
-    color: #fff;
+    background: rgba(15, 23, 42, 0.7);
+    color: #ffffff;
     font-size: 0.8rem;
-    font-variant-numeric: tabular-nums;
     transform: translateX(-50%);
   }
 }
@@ -138,52 +174,67 @@
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 0.15rem;
-  max-width: calc(100% - 6rem);
-  padding: 0.1rem 0.3rem;
-  overflow: hidden;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.35);
+  gap: 0.25rem;
+  max-width: calc(100% - 4rem);
+  padding: 0.2rem 0.45rem;
+  background: rgba(15, 23, 42, 0.56);
   transform: translateX(-50%);
 }
 
-/* A 20px hit area around an 8px dot; the active dot widens inside the same box. */
 .indicator-dot {
   position: relative;
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   padding: 0;
   border: none;
-  border-radius: 999px;
   background: transparent;
   cursor: pointer;
-  appearance: none;
 }
 
 .indicator-dot::before {
-  content: "";
+  content: '';
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.55);
+  width: 10px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.45);
   transform: translate(-50%, -50%);
-  transition:
-    width var(--motion-duration-fast) var(--motion-ease-out),
-    background var(--motion-duration-fast) var(--motion-ease-out);
-}
-
-.indicator-dot:hover::before {
-  background: rgba(255, 255, 255, 0.85);
+  transition: width var(--motion-duration-fast) var(--motion-ease-expo),
+    background-color var(--motion-duration-fast) var(--motion-ease-expo);
 }
 
 .indicator-dot.active::before {
   width: 16px;
-  background: #fff;
+  background: #ffffff;
 }
+
+.cinema-filmstrip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 0.6rem;
+}
+
+.filmstrip-item {
+  position: relative;
+  padding: 0;
+  border: 2px solid transparent;
+  background: var(--surface-sunken);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.68;
+  transition: opacity var(--motion-duration-fast) var(--motion-ease-expo),
+    border-color var(--motion-duration-fast) var(--motion-ease-expo),
+    transform var(--motion-duration-fast) var(--motion-ease-expo);
+}
+
+.filmstrip-item img { width: 100%; height: 100%; object-fit: cover; }
+
+.filmstrip-item:hover,
+.filmstrip-item.active { opacity: 1; border-color: var(--color-primary-500); }
+.filmstrip-item.active { transform: translateY(-2px); }
 
 .carousel-empty {
   width: 100%;
@@ -192,100 +243,84 @@
   align-items: center;
   justify-content: center;
   background: var(--surface-sunken);
-  border-radius: 12px;
   border: 1px solid var(--border-subtle);
   color: var(--text-tertiary);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .carousel-image { transition: none; }
-}
-
-/* Fullscreen lightbox */
+/* Fullscreen Cinema Lightbox */
 .lightbox {
   position: fixed;
   inset: 0;
   z-index: 1000;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 2rem;
-  background: rgba(0, 0, 0, 0.9);
+  gap: 1.25rem;
+  padding: 3.5rem 2rem 2rem;
+  background: rgba(2, 6, 23, 0.94);
+  backdrop-filter: blur(10px);
   cursor: zoom-out;
-  /* Horizontal swipes go to the lightbox, which changes the image. */
   touch-action: pan-y;
-  animation: lightbox-fade-in 0.2s ease-out;
+  animation: lightbox-fade-in 220ms var(--motion-ease-expo);
 }
 
-@keyframes lightbox-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@keyframes lightbox-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.lightbox-stage {
+  display: grid;
+  place-items: center;
+  max-width: min(92vw, 1480px);
+  max-height: 76vh;
+  cursor: default;
 }
 
 .lightbox-image {
   max-width: 100%;
-  max-height: 100%;
+  max-height: 76vh;
   object-fit: contain;
-  cursor: default;
-  border-radius: 4px;
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(167, 230, 255, 0.22);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+  animation: slideWipe 340ms var(--motion-ease-expo) both;
 }
 
-/* Overlay controls share the circular dark-button look. */
 .lightbox-close,
 .lightbox-nav {
   position: absolute;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.5);
-  border: none;
-  border-radius: 50%;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(167, 230, 255, 0.28);
   cursor: pointer;
-  transition: background var(--motion-duration-fast) var(--motion-ease-out);
+  clip-path: var(--clip-chamfer-sm);
+  transition: background-color var(--motion-duration-fast) var(--motion-ease-expo),
+    border-color var(--motion-duration-fast) var(--motion-ease-expo);
 }
 
 .lightbox-close:hover,
-.lightbox-nav:hover {
-  background: rgba(255, 255, 255, 0.25);
-}
+.lightbox-nav:hover { background: var(--geo-blade-active-hover); border-color: rgba(255, 255, 255, 0.65); }
 
-.lightbox-close {
-  top: calc(1rem + env(safe-area-inset-top));
-  right: calc(1rem + env(safe-area-inset-right));
-  width: 44px;
-  height: 44px;
-  font-size: 1.5rem;
-  line-height: 1;
-}
+.lightbox-close { top: calc(1rem + env(safe-area-inset-top)); right: calc(1rem + env(safe-area-inset-right)); width: 44px; height: 44px; }
+.lightbox-nav { top: 50%; transform: translateY(-50%); width: 48px; height: 48px; }
+.lightbox-prev { left: 1.25rem; }
+.lightbox-next { right: 1.25rem; }
 
-.lightbox-nav {
-  top: 50%;
-  transform: translateY(-50%);
-  width: 48px;
-  height: 48px;
-  font-size: 1.75rem;
-}
-
-.lightbox-prev { left: 1rem; }
-.lightbox-next { right: 1rem; }
-
-.lightbox-counter {
-  position: absolute;
-  bottom: calc(1.25rem + env(safe-area-inset-bottom));
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 0.25rem 0.75rem;
-  font-size: 0.875rem;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.5);
-  border-radius: 999px;
-}
+.lightbox-hud { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; cursor: default; }
+.lightbox-counter { padding: 0.25rem 0.8rem; font-size: 0.85rem; font-weight: 700; color: #ffffff; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(167, 230, 255, 0.25); }
+.lightbox-strip { display: flex; gap: 0.5rem; max-width: 90vw; overflow-x: auto; padding: 0.2rem; }
+.lightbox-thumb { width: 72px; aspect-ratio: 16 / 9; padding: 0; border: 1.5px solid rgba(255, 255, 255, 0.2); background: transparent; overflow: hidden; cursor: pointer; opacity: 0.6; flex-shrink: 0; }
+.lightbox-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.lightbox-thumb.active, .lightbox-thumb:hover { opacity: 1; border-color: var(--geo-gold); }
 
 @media (max-width: 600px) {
-  .lightbox { padding: 0.5rem; }
-  .lightbox-nav { width: 44px; height: 44px; font-size: 1.4rem; }
-  .lightbox-prev { left: calc(0.5rem + env(safe-area-inset-left)); }
-  .lightbox-next { right: calc(0.5rem + env(safe-area-inset-right)); }
+  .lightbox { padding: 3rem 0.5rem 1rem; }
+  .lightbox-nav { width: 44px; height: 44px; }
+  .lightbox-prev { left: 0.5rem; }
+  .lightbox-next { right: 0.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-image, .lightbox-image { animation: none; }
 }

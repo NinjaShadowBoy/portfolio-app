@@ -10,28 +10,26 @@
   min-height: 44px;
   padding: 0 1.1rem;
   border: 1px solid var(--border-default);
-  border-radius: 999px;
-  background: var(--surface-raised);
+  background: var(--geo-panel-bg);
   color: var(--text-primary);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  transition:
-    background-color var(--motion-duration-fast) var(--motion-ease-out),
-    border-color var(--motion-duration-fast) var(--motion-ease-out);
+  clip-path: var(--clip-chamfer-sm);
+  transition: background-color var(--motion-duration-fast) var(--motion-ease-expo),
+    border-color var(--motion-duration-fast) var(--motion-ease-expo);
 }
 
 .cv-button:hover {
   background: var(--surface-hover);
-  border-color: var(--border-emphasis);
+  border-color: var(--color-primary-500);
 }
 
 .cv-button:focus-visible {
   outline: none;
-  box-shadow: var(--focus-ring);
+  box-shadow: inset 0 0 0 2px var(--color-primary-500);
 }
 
-/* On the blue header: white outline, like the other header controls. */
 :host(.on-brand) .cv-button {
   border-color: rgba(255, 255, 255, 0.3);
   background: transparent;
@@ -39,21 +37,20 @@
 }
 
 :host(.on-brand) .cv-button:hover {
-  border-color: rgba(255, 255, 255, 0.5);
-  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.12);
 }
 
-/* Top-layer popover; top/left are set from the button when it opens. */
 .cv-menu {
   position: fixed;
   inset: auto;
   margin: 0;
   padding: 0.35rem;
-  min-width: 10rem;
+  min-width: 10.5rem;
   border: 1px solid var(--border-default);
-  border-radius: 12px;
   background: var(--surface-overlay);
   box-shadow: var(--elevation-3);
+  clip-path: var(--clip-chamfer-sm);
 }
 
 .cv-menu-item {
@@ -62,7 +59,6 @@
   gap: 0.6rem;
   min-height: 44px;
   padding: 0 0.85rem;
-  border-radius: 8px;
   color: var(--text-primary);
   text-decoration: none;
 }
@@ -76,7 +72,12 @@
 .flag {
   width: 20px;
   height: 14px;
-  border-radius: 3px;
   overflow: hidden;
   box-shadow: 0 0 0 1px var(--border-default);
+}
+
+:host-context([data-ui="classic"]) .cv-trigger,
+:host-context([data-ui="classic"]) .cv-menu {
+  border-radius: 10px;
+  clip-path: none;
 }

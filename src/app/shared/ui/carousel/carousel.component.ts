@@ -6,6 +6,7 @@ import {
   effect,
   inject,
   input,
+  output,
   signal,
   ElementRef,
   viewChild,
@@ -16,11 +17,15 @@ import { cloudinarySrcset, cloudinaryUrl } from '../../../core/utils/cloudinary'
 /** Horizontal travel, in px, that counts as a swipe in the lightbox. */
 const SWIPE_DISTANCE = 50;
 
-const AUTO_PLAY_DELAY = 5000;
+const AUTO_PLAY_DELAY = 5500;
 
 @Component({
   selector: 'app-carousel',
-  host: { '(document:keydown.escape)': 'onEscape()' },
+  host: {
+    '(document:keydown.escape)': 'onEscape()',
+    '(document:keydown.arrowRight)': 'onArrowKey(1)',
+    '(document:keydown.arrowLeft)': 'onArrowKey(-1)',
+  },
   templateUrl: './carousel.component.html',
   styleUrl: './carousel.component.css',
 })
@@ -36,32 +41,47 @@ export class CarouselComponent {
 
   /** Resized Cloudinary sources; other hosts are served as they are. */
   readonly sources = computed(() =>
-    this.photoUrls().map((url) => ({ src: cloudinaryUrl(url, 1200), srcset: cloudinarySrcset(url), full: cloudinaryUrl(url) })),
+    this.photoUrls().map((url) => ({
+      src: cloudinaryUrl(url, 1200),
+      thumb: cloudinaryUrl(url, 320),
+      srcset: cloudinarySrcset(url),
+      full: cloudinaryUrl(url),
+    })),
   );
 
-  readonly carouselImage = viewChild.required<ElementRef<HTMLImageElement>>('carouselImage');
+  readonly carouselImage = viewChild<ElementRef<HTMLImageElement>>('carouselImage');
   readonly lightbox = viewChild<ElementRef<HTMLElement>>('lightbox');
 
   private readonly renderer = inject(Renderer2);
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
+  /** Emits the raw photo URL whenever the active screenshot changes. */
+  activeUrlChange = output<string | null>();
+
   currentImageIndex = signal(0);
   isHovered = signal(false);
   isFullscreen = signal(false);
 
-  // A project card animates on hover with `transform`, which makes any
-  // descendant `position: fixed` element be contained by the card instead of
-  // the viewport. Teleporting the open overlay to <body> escapes that context.
+  private readonly resetOnPhotoChange = effect(() => {
+    const urls = this.photoUrls();
+    this.currentImageIndex.set(0);
+    this.activeUrlChange.emit(urls[0] ?? null);
+  });
+
+  private readonly emitActiveUrl = effect(() => {
+    const urls = this.photoUrls();
+    const idx = this.currentImageIndex();
+    this.activeUrlChange.emit(urls[idx] ?? urls[0] ?? null);
+  });
+
   private readonly teleportLightbox = effect(() => {
     if (!this.isBrowser || !this.isFullscreen()) return;
     const el = this.lightbox()?.nativeElement;
     if (el) this.renderer.appendChild(this.document.body, el);
   });
 
-  // Auto-advance while there is more than one image and nobody is looking closely.
   private readonly autoPlay = effect((onCleanup) => {
-    // Server render waits for the zone to settle; an interval there never ends.
     if (!this.isBrowser || this.photoUrls().length <= 1) return;
     const interval = setInterval(() => {
       if (!this.isHovered() && !this.isFullscreen()) this.nextImage();
@@ -74,7 +94,6 @@ export class CarouselComponent {
   }
 
   private swipeStartX: number | null = null;
-  /** Set after a swipe so the click that follows it does not close the lightbox. */
   private swiped = false;
 
   onSwipeStart(event: PointerEvent): void {
@@ -105,6 +124,11 @@ export class CarouselComponent {
     this.closeFullscreen();
   }
 
+  onArrowKey(delta: 1 | -1): void {
+    if (!this.isFullscreen() || this.photoUrls().length <= 1) return;
+    this.goToImage(this.currentImageIndex() + delta);
+  }
+
   onHover(): void {
     this.isHovered.set(true);
   }
@@ -125,18 +149,11 @@ export class CarouselComponent {
     return $localize`:Carousel go to image@@carouselGoToImage:Go to image ${index + 1}:INTERPOLATION:`;
   }
 
-  /** Show the image at `index`, wrapping around at both ends, with a fade. */
+  /** Show the image at `index`, wrapping around at both ends, with a crisp geometric wipe. */
   goToImage(index: number): void {
     const count = this.photoUrls().length;
     if (count === 0) return;
     const target = ((index % count) + count) % count;
-
-    const image = this.carouselImage()?.nativeElement;
-    if (!image) return;
-    image.style.opacity = '0.3';
-    setTimeout(() => {
-      this.currentImageIndex.set(target);
-      setTimeout(() => (image.style.opacity = '1'), 50);
-    }, 300);
+    this.currentImageIndex.set(target);
   }
 }

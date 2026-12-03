@@ -1,5 +1,3 @@
-/* Fill the grid cell; grids use grid-auto-rows: 1fr, so every card in a grid
-   has the same height. */
 :host {
   display: block;
   height: 100%;
@@ -11,231 +9,139 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  background: var(--surface-raised);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
+  background: var(--geo-panel-bg);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  border: 1px solid var(--geo-hud-border);
   box-shadow: var(--elevation-2);
-  transition:
-    transform var(--motion-duration-fast) var(--motion-ease-out),
-    box-shadow var(--motion-duration-fast) var(--motion-ease-out),
-    border-color var(--motion-duration-fast) var(--motion-ease-out);
+  clip-path: var(--clip-chamfer-md);
+  transition: transform 280ms var(--motion-ease-expo),
+    box-shadow 280ms var(--motion-ease-expo),
+    border-color 220ms var(--motion-ease-expo);
 }
 
-.project-card:hover {
-  border-color: var(--border-brand);
-}
+.project-card:hover { border-color: var(--color-primary-500); }
 
 @media (hover: hover) {
   .project-card:hover {
     transform: translateY(-4px);
-    box-shadow: var(--elevation-4);
+    box-shadow: var(--elevation-4), var(--shadow-primary);
   }
 }
 
-/* Featured cards get a brand ring instead of a thicker border, so their
-   content lines up with the other cards. */
-.project-card.featured {
+.project-card.featured { border-color: color-mix(in srgb, var(--color-primary-500) 45%, var(--geo-hud-border)); }
+
+.project-card.selected {
   border-color: var(--color-primary-500);
-  box-shadow: var(--elevation-3), var(--shadow-primary);
+  box-shadow: var(--elevation-4), 0 0 0 1px var(--color-primary-500);
 }
 
-/* Media: one fixed 16:9 box whatever the photo count or natural image size.
-   The carousel overlays its controls inside this box. */
 .card-media {
   position: relative;
   flex: none;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--surface-sunken);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-/* The photo dissolves into the card body: a short fade to the card surface at
-   the bottom of the media, with no border at the seam. The title overlaps the
-   fade (see .card-body). The fade sits above the image (no z-index) and below
-   the carousel controls (z-index 2), and ignores pointer events. */
-.card-media::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 1;
-  height: 26%;
-  /* Tilted 2deg so the fade sits a little lower on the right; its left end
-     starts where the box starts. The media box keeps a fixed ratio, so the tilt
-     costs the same share of the gradient line at any width (~19%): the stops
-     stay clear until 19% and turn solid by 81%, which keeps the top edge
-     transparent and the bottom edge solid at both corners. */
-  background: linear-gradient(
-    182deg,
-    transparent 19%,
-    color-mix(in srgb, var(--surface-raised) 45%, transparent) 42%,
-    color-mix(in srgb, var(--surface-raised) 85%, transparent) 66%,
-    var(--surface-raised) 81%
-  );
-  pointer-events: none;
-}
-
-/* The slide dots move to the top-right corner, away from the title. */
-.card-media ::ng-deep .carousel-indicators {
-  top: 0.6rem;
-  right: 0.75rem;
-  bottom: auto;
-  left: auto;
-  transform: none;
-}
-
-/* Covers the photo under the carousel arrows (z-index 2) and above the fade (1). */
-.card-media-link {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-.card-media app-carousel {
-  display: block;
-  height: 100%;
-}
-
-.card-media ::ng-deep .carousel-main {
-  height: 100%;
-  aspect-ratio: auto;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-}
+.card-media ::ng-deep .carousel-indicators { top: 0.6rem; right: 1.25rem; bottom: auto; left: auto; transform: none; }
+.card-media-link { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.card-media app-carousel { display: block; height: 100%; }
+.card-media ::ng-deep .carousel-main { height: 100%; aspect-ratio: auto; border: none; box-shadow: none; }
+.card-media ::ng-deep .carousel-image { transition: transform 480ms var(--motion-ease-expo); }
+.project-card:hover .card-media ::ng-deep .carousel-image { transform: scale(1.04); }
 
 .card-placeholder {
   display: grid;
   place-items: center;
   height: 100%;
-  background:
-    radial-gradient(circle at 30% 20%, var(--surface-brand), transparent 60%),
-    var(--surface-sunken);
+  background: linear-gradient(135deg, var(--surface-brand), var(--surface-sunken));
 }
 
 .card-monogram {
-  font-size: 3.5rem;
+  font-size: 3rem;
   font-weight: 700;
+  letter-spacing: 0.06em;
   line-height: 1;
-  color: var(--border-brand);
+  color: var(--geo-ink);
+  opacity: 0.45;
   user-select: none;
 }
 
 .featured-badge {
   position: absolute;
-  top: 0.75rem;
-  left: 0.75rem;
+  top: 0.65rem;
+  left: 0.65rem;
   z-index: 2;
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  background: var(--gradient-primary);
-  color: var(--btn-primary-text);
-  font-size: 0.75rem;
-  font-weight: 600;
-  box-shadow: var(--elevation-2);
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  background: var(--geo-blade-active-bg);
+  color: var(--geo-blade-active-text);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   pointer-events: none;
+  clip-path: var(--clip-chamfer-sm);
 }
 
-/* Body: a stretched link. The title anchor's ::after covers the whole body,
-   so title, description and the gaps between tags all open the project. */
 .card-body {
   position: relative;
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  margin-top: -2.75rem;
-  z-index: 2;
-  padding: 1.25rem 1.25rem 1.5rem;
+  gap: 0.65rem;
+  padding: 1.2rem 1.3rem 1.25rem;
 }
 
-.card-title {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-  /* A halo in the card surface colour keeps the title readable where it sits
-     on the faded photo. */
-  text-shadow:
-    0 0 2px var(--surface-raised),
-    0 0 10px var(--surface-raised),
-    0 0 18px var(--surface-raised);
-}
-
-.card-link {
-  color: var(--text-primary);
-  text-decoration: none;
-  transition: color var(--motion-duration-fast) var(--motion-ease-out);
-}
-
-.card-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-
-.card-body:hover .card-link {
-  color: var(--text-link);
-}
-
-.card-link:focus-visible {
-  outline: none;
-  color: var(--text-link);
-}
-
-.card-link:focus-visible::after {
-  box-shadow: inset 0 0 0 2px var(--border-focus);
-}
+.card-title { margin: 0; font-size: 1.2rem; font-weight: 700; line-height: 1.28; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+.card-link { padding: 0; border: 0; background: transparent; font: inherit; text-align: left; cursor: pointer; color: var(--text-primary); text-decoration: none; transition: color var(--motion-duration-fast) var(--motion-ease-expo); }
+.card-link::after { content: ''; position: absolute; inset: 0; }
+.card-body:hover .card-link, .card-link:focus-visible { color: var(--text-accent); outline: none; }
+.card-link:focus-visible::after { box-shadow: inset 0 0 0 2px var(--border-focus); }
 
 .card-description {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: 0.94rem;
+  line-height: 1.58;
   overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
 }
 
-/* Technology chips that link to docs stay clickable above the stretched link. */
-.card-tags {
-  position: relative;
-  z-index: 1;
-  margin-top: auto;
-  padding-top: 0.25rem;
-}
-
-.card-footer {
-  flex: none;
-  padding: 0.75rem 1.25rem;
-  border-top: 1px solid var(--border-subtle);
-}
-
-/* Same height as a row of links, so card footers line up across the grid. */
-.no-links {
-  display: flex;
-  align-items: center;
-  min-height: 2rem;
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--text-tertiary);
-}
+.card-tags { position: relative; z-index: 1; margin-top: auto; padding-top: 0.35rem; }
+.card-footer { flex: none; padding: 0.75rem 1.3rem; border-top: 1px solid var(--border-subtle); background: color-mix(in srgb, var(--surface-sunken) 75%, transparent); }
+.no-links { display: flex; align-items: center; min-height: 2rem; margin: 0; font-size: 0.84rem; color: var(--text-tertiary); }
 
 @media (max-width: 768px) {
-  .project-card { border-radius: 12px; }
-  .card-body { padding: 1rem 1rem 1.25rem; gap: 0.6rem; }
-  .card-title { font-size: 1.15rem; }
-  .card-footer { padding: 0.65rem 1rem; }
+  .card-body { padding: 1rem 1.1rem; }
+  .card-title { font-size: 1.12rem; }
+  .card-footer { padding: 0.65rem 1.1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-card,
-  .project-card:hover {
-    transition: none;
-    transform: none;
-  }
+  .project-card, .project-card:hover, .card-media ::ng-deep .carousel-image { transition: none; transform: none; }
+}
+
+:host-context([data-ui="classic"]) .project-card {
+  border-radius: 14px;
+  clip-path: none;
+  background: var(--surface-raised);
+  backdrop-filter: none;
+  box-shadow: var(--elevation-1);
+}
+
+:host-context([data-ui="classic"]) .project-card:hover {
+  box-shadow: var(--elevation-3);
+}
+
+:host-context([data-ui="classic"]) .featured-badge {
+  border-radius: 999px;
+  clip-path: none;
 }

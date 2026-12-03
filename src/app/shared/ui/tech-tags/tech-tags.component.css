@@ -1,7 +1,7 @@
 :host {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .tech-tag {
@@ -10,132 +10,45 @@
   gap: 0.35rem;
   background: var(--color-primary-100);
   color: var(--color-primary-700);
-  padding: 0.25rem 0.75rem;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: all var(--motion-duration-fast) var(--motion-ease-out);
+  clip-path: var(--clip-chamfer-sm);
+  transition: background-color var(--motion-duration-fast) var(--motion-ease-expo),
+    color var(--motion-duration-fast) var(--motion-ease-expo),
+    border-color var(--motion-duration-fast) var(--motion-ease-expo),
+    transform var(--motion-duration-fast) var(--motion-ease-expo);
 }
 
-.tech-tag:hover {
-  background: var(--color-primary-200);
-}
+.tech-tag:hover { background: var(--color-primary-200); }
+@media (hover: hover) { .tech-tag:hover { transform: translateY(-1px); } }
+.tech-icon { width: 15px; height: 15px; object-fit: contain; flex-shrink: 0; }
 
-@media (hover: hover) {
-  .tech-tag:hover {
-    transform: translateY(-1px);
-  }
-}
+:host-context([data-theme="dark"]) .dark-logo { filter: invert(1) hue-rotate(180deg); }
+@media (prefers-color-scheme: dark) { :host-context(html:not([data-theme])) .dark-logo { filter: invert(1) hue-rotate(180deg); } }
 
-.tech-icon {
-  width: 16px;
-  height: 16px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
+:host-context([data-theme="dark"]) .tech-tag { background: var(--color-primary-900); color: var(--color-primary-200); }
+:host-context([data-theme="dark"]) .tech-tag:hover { background: var(--color-primary-800); }
 
-/* Black logos would vanish on dark surfaces: invert, keep the brand hue. */
-:host-context([data-theme="dark"]) .dark-logo {
-  filter: invert(1) hue-rotate(180deg);
-}
+:host(.pill) { gap: 0.65rem; margin-top: 0.25rem; }
+:host(.pill) .tech-tag { background: var(--surface-brand); color: var(--text-accent); padding: 0.45rem 0.95rem; font-size: 0.88rem; border: 1px solid var(--border-brand); }
+:host(.pill) .tech-tag:hover { background: var(--geo-blade-active-bg); border-color: var(--geo-blade-active-bg); color: var(--geo-blade-active-text); }
 
-@media (prefers-color-scheme: dark) {
-  :host-context(html:not([data-theme])) .dark-logo {
-    filter: invert(1) hue-rotate(180deg);
-  }
-}
-
-:host-context([data-theme="dark"]) .tech-tag {
-  background: var(--color-primary-900);
-  color: var(--color-primary-200);
-}
-
-:host-context([data-theme="dark"]) .tech-tag:hover {
-  background: var(--color-primary-800);
-}
-
-/* Pill variant: project detail page */
-:host(.pill) {
-  gap: 0.75rem;
-  margin-top: 0.5rem;
-}
-
-:host(.pill) .tech-tag {
-  position: relative;
-  overflow: hidden;
-  background: var(--surface-brand);
-  color: var(--text-accent);
-  padding: 0.5rem 1rem;
-  border-radius: 25px;
-  font-size: 0.9rem;
-  border: 1px solid var(--border-brand);
-}
-
-:host(.pill) .tech-tag::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--gradient-primary);
-  opacity: 0;
-  transition: opacity var(--motion-duration-fast) var(--motion-ease-out);
-  z-index: -1;
-}
-
-:host(.pill) .tech-tag:hover {
-  border-color: var(--color-primary-600);
-  color: var(--text-inverse);
-  background: var(--surface-brand);
-}
-
-@media (hover: hover) {
-  :host(.pill) .tech-tag:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--elevation-2);
-  }
-}
-
-:host(.pill) .tech-tag:hover::before {
-  opacity: 1;
-}
-
-/* Outline variant: project cards, the row aligned to the right edge. Round, no
-   fill, a faint border; the hover
-   lifts only the border and text colour. */
-:host(.outline) .tech-tag {
-  background: transparent;
-  color: var(--text-secondary);
-  border: 1px solid var(--border-default);
-  border-radius: 999px;
-}
-
-:host(.outline) .tech-tag:hover {
-  background: transparent;
-  color: var(--text-primary);
-  border-color: var(--border-brand);
-}
+:host(.outline) .tech-tag { background: var(--surface-sunken); color: var(--text-secondary); border: 1px solid var(--border-default); }
+:host(.outline) .tech-tag:hover { background: var(--surface-brand); color: var(--text-primary); border-color: var(--border-brand); }
 
 @media (max-width: 768px) {
-  :host { gap: 0.4rem; }
-  .tech-tag { padding: 0.2rem 0.65rem; font-size: 0.75rem; border-radius: 16px; }
-  :host(.outline) .tech-tag { border-radius: 999px; }
-  :host(.pill) { gap: 0.5rem; }
-  :host(.pill) .tech-tag { padding: 0.4rem 0.875rem; font-size: 0.85rem; border-radius: 20px; }
-}
-
-@media (max-width: 480px) {
-  :host { gap: 0.35rem; }
-  .tech-tag { padding: 0.15rem 0.5rem; font-size: 0.7rem; }
-  :host(.outline) .tech-tag { border-radius: 999px; }
-  :host(.pill) { gap: 0.4rem; }
-  :host(.pill) .tech-tag { padding: 0.35rem 0.75rem; font-size: 0.8rem; border-radius: 16px; }
+  .tech-tag { padding: 0.2rem 0.6rem; font-size: 0.76rem; }
+  :host(.pill) .tech-tag { padding: 0.4rem 0.8rem; font-size: 0.84rem; }
 }
 
 @media print {
-  .tech-tag {
-    background: transparent !important;
-    border: 1px solid var(--border-default) !important;
-    color: var(--text-primary) !important;
-  }
+  .tech-tag { background: transparent !important; border: 1px solid var(--border-default) !important; color: var(--text-primary) !important; }
+}
+
+:host-context([data-ui="classic"]) .tech-tag {
+  border-radius: 999px;
+  clip-path: none;
 }

@@ -1,21 +1,230 @@
+@if (uiVersion.isConsole()) {
+<div
+  class="home-atmosphere"
+  [class.active]="atmosphereActive() && !!atmosphereUrl()"
+  [style.--atmosphere-image]="atmosphereImage()"
+  aria-hidden="true"></div>
+
+<!-- STAGE 01: CONSOLE HERO -->
 <section class="hero-section" aria-labelledby="hero-greeting">
   <div class="hero">
-      <img class="my-face" src="assets/images/2223i141.jpg" alt="Alex Abena" width="512" height="512" fetchpriority="high">
-      <div class="hero-text">
-        <h1 id="hero-greeting" class="hero-greeting" i18n="Home page hero greeting@@homeHeroGreeting">Hi, I'm Alex.</h1>
-        <p class="headline" i18n="Home page hero headline@@homeHeadline">Final-year software engineering student at Ensimag, Grenoble INP. I build backends and AI features.</p>
-        <p class="availability" i18n="Home page internship availability@@homeAvailability">Looking for a 6-month internship from January 2027.</p>
-        <div class="hero-actions">
-          <a class="btn-primary" routerLink="/projects" i18n="Home page projects call to action@@homeCtaProjects">See my projects</a>
-          <a class="btn-secondary" routerLink="/about" i18n="Home page about call to action@@homeCtaAbout">About me</a>
-          <a class="btn-secondary" routerLink="/contact" i18n="Home page contact call to action@@homeCtaContact">Contact me</a>
-        </div>
+    <div class="portrait-frame">
+      <img
+        class="my-face"
+        src="assets/images/2223i141.jpg"
+        alt="Alex Abena"
+        width="512"
+        height="512"
+        fetchpriority="high" />
+    </div>
+
+    <div class="hero-text">
+      <h1 id="hero-greeting" class="hero-greeting" i18n="Home page hero greeting@@homeHeroGreeting">Hi, I'm Alex.</h1>
+      <p class="headline" i18n="Home page hero headline@@homeHeadline">Final-year software engineering student at Ensimag, Grenoble INP. I build backends and AI features.</p>
+      <p class="availability" i18n="Home page internship availability@@homeAvailability">Looking for a 6-month internship from January 2027.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" routerLink="/projects" i18n="Home page projects call to action@@homeCtaProjects">See my projects</a>
+        <a class="btn-secondary" routerLink="/about" i18n="Home page about call to action@@homeCtaAbout">About me</a>
+        <a class="btn-secondary" routerLink="/contact" i18n="Home page contact call to action@@homeCtaContact">Contact me</a>
       </div>
-    <img class="hero-illustration" src="assets/images/Ilustration-1-animated.svg" alt="" width="346" height="742">
+    </div>
   </div>
 </section>
 
-<!-- Recent work: the internship and the papers, each pointing to its full page -->
+<!-- STAGE 02: STORY MODE TIMELINE (ONE FOCUSED BEAT AT A TIME; EVOLVES THE BACKGROUND) -->
+<section class="story-section" aria-labelledby="recent-work-heading">
+  <div class="section-head">
+    <h2 id="recent-work-heading" i18n="Home recent work heading@@homeRecentWork">Recent work</h2>
+    <div class="story-arrows">
+      <button
+        type="button"
+        class="story-step-btn"
+        (click)="stepChapter(-1)"
+        i18n-aria-label="Previous chapter@@homeStoryPrev"
+        aria-label="Previous chapter">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+          <path d="M15 6l-6 6 6 6" />
+        </svg>
+      </button>
+      <span class="story-counter tabular">{{ activeChapterIndex() + 1 }} / {{ chapters.length }}</span>
+      <button
+        type="button"
+        class="story-step-btn"
+        (click)="stepChapter(1)"
+        i18n-aria-label="Next chapter@@homeStoryNext"
+        aria-label="Next chapter">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+          <path d="M9 6l6 6-6 6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="story-rail" role="tablist" i18n-aria-label="Story chapters@@homeStoryChapters" aria-label="Story chapters">
+    <div class="story-track" aria-hidden="true">
+      <div
+        class="story-track-fill"
+        [style.width.%]="(activeChapterIndex() / (chapters.length - 1)) * 100">
+      </div>
+    </div>
+    @for (ch of chapters; track ch.id; let i = $index) {
+      <button
+        type="button"
+        role="tab"
+        class="story-node"
+        [class.active]="activeChapterIndex() === i"
+        [class.passed]="activeChapterIndex() > i"
+        [attr.aria-selected]="activeChapterIndex() === i"
+        (click)="selectChapter(i)">
+        <span class="story-node-pin" aria-hidden="true"></span>
+        <span class="story-node-label">{{ ch.shortTitle }}</span>
+      </button>
+    }
+  </div>
+
+  @let chapter = activeChapter();
+  <article class="story-card geo-panel" [attr.data-chapter]="chapter.id">
+    <div class="story-card-body">
+      <h3 class="story-title">{{ chapter.title }}</h3>
+      <p class="story-when tabular">{{ chapter.when }}</p>
+      <p class="story-text">{{ chapter.summary }}</p>
+      <a class="geo-action geo-action--primary story-cta" [routerLink]="chapter.link">
+        <span>{{ chapter.linkLabel }}</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+          <path d="M5 12h13M13 6l6 6-6 6" />
+        </svg>
+      </a>
+    </div>
+    <dl class="story-facts">
+      @for (fact of chapter.facts; track fact.label) {
+        <div class="story-fact">
+          <dt>{{ fact.label }}</dt>
+          <dd>{{ fact.value }}</dd>
+        </div>
+      }
+    </dl>
+  </article>
+</section>
+
+<!-- STAGE 03: FEATURED PROJECTS CINEMA STAGE ("STAGE SELECT") -->
+<section
+  class="featured-projects"
+  aria-labelledby="featured-projects-heading"
+  (mouseenter)="setAtmosphere(true)"
+  (mouseleave)="setAtmosphere(false)"
+  (focusin)="setAtmosphere(true)"
+  (focusout)="onFeaturedFocusOut($event)">
+  <div class="section-head">
+    <h2 id="featured-projects-heading" i18n="Home page featured projects heading@@homeFeaturedProjects">Featured Projects</h2>
+    <a class="all-projects-link" routerLink="/projects" i18n="Home all projects link@@homeAllProjects">
+      All projects
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+        <path d="M5 12h13M13 6l6 6-6 6" />
+      </svg>
+    </a>
+  </div>
+
+  @if (featuredProjects().length > 0 && activeFeaturedProject(); as activeProject) {
+    <div class="stage-select">
+      <article class="cinema-stage geo-panel">
+        <a class="cinema-viewport" [routerLink]="['/projects', activeProject.id]">
+          @if (activeFeaturedMedia(); as media) {
+            @if (!failedProjectImages().has(media.src)) {
+              @for (id of [activeProject.id]; track id) {
+                <img
+                  class="cinema-image"
+                  [src]="media.src"
+                  [attr.srcset]="media.srcset"
+                  sizes="(max-width: 960px) 100vw, 760px"
+                  [alt]="activeProject.name"
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  (error)="markImageFailed(media.src)" />
+              }
+            } @else {
+              <div class="cinema-placeholder" aria-hidden="true">
+                <span>{{ projectMonogram(activeProject.name) }}</span>
+              </div>
+            }
+          } @else {
+            <div class="cinema-placeholder" aria-hidden="true">
+              <span>{{ projectMonogram(activeProject.name) }}</span>
+            </div>
+          }
+          <span class="cinema-scrim" aria-hidden="true"></span>
+        </a>
+
+        <div class="cinema-info">
+          <div class="cinema-copy">
+            <h3 class="cinema-title">
+              <a [routerLink]="['/projects', activeProject.id]">{{ activeProject.name }}</a>
+            </h3>
+            @if (activeProject.description) {
+              <p class="cinema-desc">{{ activeProject.description }}</p>
+            }
+          </div>
+          <a class="geo-action geo-action--primary" [routerLink]="['/projects', activeProject.id]">
+            <span i18n="Home featured inspect project@@homeFeaturedInspect">Open stage</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+              <path d="M5 12h13M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <div class="stage-roster" role="tablist" i18n-aria-label="Select featured project@@homeSelectFeatured" aria-label="Select featured project">
+        @for (project of featuredProjects(); track project.id; let i = $index) {
+          <button
+            type="button"
+            role="tab"
+            class="roster-blade"
+            [class.active]="activeProject.id === project.id"
+            [attr.aria-selected]="activeProject.id === project.id"
+            (mouseenter)="selectFeaturedProject(i)"
+            (click)="selectFeaturedProject(i)">
+            <div class="roster-thumb">
+              @if (projectThumb(project.photoUrls[0]); as thumb) {
+                <img [src]="thumb" [alt]="project.name" width="160" height="100" loading="lazy" decoding="async"
+                  (error)="markImageFailed(project.photoUrls[0])" />
+              } @else {
+                <span class="roster-monogram">{{ projectMonogram(project.name) }}</span>
+              }
+            </div>
+            <div class="roster-meta">
+              <span class="roster-name">{{ project.name }}</span>
+              @if (project.technologies.length) {
+                <span class="roster-stack">{{ project.technologies.slice(0, 3).join(' · ') }}</span>
+              }
+            </div>
+          </button>
+        }
+      </div>
+    </div>
+  } @else {
+    <p class="empty-projects" i18n="Home page no featured projects message@@homeNoFeaturedProjects">No featured projects available.</p>
+  }
+</section>
+} @else {
+<!-- CLASSIC PRODUCTION HOME -->
+<section class="hero-section classic-hero-section" aria-labelledby="hero-greeting">
+  <div class="hero classic-hero">
+    <img class="my-face" src="assets/images/2223i141.jpg" alt="Alex Abena" width="512" height="512" fetchpriority="high" />
+    <div class="hero-text">
+      <h1 id="hero-greeting" class="hero-greeting" i18n="Home page hero greeting@@homeHeroGreeting">Hi, I'm Alex.</h1>
+      <p class="headline" i18n="Home page hero headline@@homeHeadline">Final-year software engineering student at Ensimag, Grenoble INP. I build backends and AI features.</p>
+      <p class="availability" i18n="Home page internship availability@@homeAvailability">Looking for a 6-month internship from January 2027.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" routerLink="/projects" i18n="Home page projects call to action@@homeCtaProjects">See my projects</a>
+        <a class="btn-secondary" routerLink="/about" i18n="Home page about call to action@@homeCtaAbout">About me</a>
+        <a class="btn-secondary" routerLink="/contact" i18n="Home page contact call to action@@homeCtaContact">Contact me</a>
+      </div>
+    </div>
+    <img class="hero-illustration" src="assets/images/Ilustration-1-animated.svg" alt="" width="346" height="742" />
+  </div>
+</section>
+
 <section class="recent-work" aria-labelledby="recent-work-heading">
   <h2 id="recent-work-heading" i18n="Home recent work heading@@homeRecentWork">Recent work</h2>
   <ul class="recent-list">
@@ -34,61 +243,68 @@
   </ul>
 </section>
 
-<section class="featured-projects">
+<section class="featured-projects classic-featured-projects" aria-labelledby="featured-projects-heading">
   <div class="featured-header">
-    <h2 i18n="Home page featured projects heading@@homeFeaturedProjects">Featured Projects</h2>
+    <h2 id="featured-projects-heading" i18n="Home page featured projects heading@@homeFeaturedProjects">Featured Projects</h2>
     <a class="all-projects-link" routerLink="/projects" i18n="Home all projects link@@homeAllProjects">All projects</a>
   </div>
   @if (featuredProjects().length > 0) {
-  <div class="projects-grid">
+  <div class="classic-projects-grid">
     @for (project of featuredProjects(); track project.id) {
     <app-project-card [project]="project" [showFeaturedBadge]="false" />
     }
   </div>
   } @else {
-  <p i18n="Home page no featured projects message@@homeNoFeaturedProjects">No featured projects available.</p>
+  <p class="empty-projects" i18n="Home page no featured projects message@@homeNoFeaturedProjects">No featured projects available.</p>
   }
 </section>
+}
 
-<!-- My Arsenal Section - three homes for the code, each an orbiting 3D ring -->
+<!-- STAGE 04: GEOMETRIC TECH LOADOUT -->
 <section #arsenal class="my-tools-section" [class.rings-paused]="!arsenalVisible()">
-  <h2 i18n="Home page tools section heading@@homeMyArsenal">My Arsenal</h2>
-  <p class="arsenal-narrative" i18n="Home page arsenal narrative@@homeArsenalNarrative">
-    What I reach for on the server, in the browser, and on your phone.
-  </p>
+  <div class="arsenal-head">
+    <h2 i18n="Home page tools section heading@@homeMyArsenal">My Arsenal</h2>
+    <p class="arsenal-narrative" i18n="Home page arsenal narrative@@homeArsenalNarrative">
+      What I reach for on the server, in the browser, and on your phone.
+    </p>
+  </div>
 
   <div class="pillars">
-    <article class="pillar pillar--server">
+    <article class="pillar geo-panel pillar--server">
       <h3 class="pillar-title" i18n="Home arsenal server heading@@homeArsenalServer">On the Server</h3>
       <ng-container *ngTemplateOutlet="ring; context: { $implicit: server }" />
     </article>
 
-    <article class="pillar pillar--browser">
+    <article class="pillar geo-panel pillar--browser">
       <h3 class="pillar-title" i18n="Home arsenal browser heading@@homeArsenalBrowser">In the Browser</h3>
       <ng-container *ngTemplateOutlet="ring; context: { $implicit: browser, reverse: true }" />
     </article>
 
-    <article class="pillar pillar--phone">
+    <article class="pillar geo-panel pillar--phone">
       <h3 class="pillar-title" i18n="Home arsenal phone heading@@homeArsenalPhone">On Your Phone</h3>
       <ng-container *ngTemplateOutlet="ring; context: { $implicit: phone }" />
     </article>
   </div>
 </section>
 
-<!-- Reusable orbiting ring: logos billboarded so they always face the viewer -->
 <ng-template #ring let-pillar let-reverse="reverse">
   <div class="stage" [style.--r]="pillar.radius + 'px'">
     <div class="ring" [class.ring--reverse]="reverse">
       @for (tech of pillar.tech; track tech.name; let i = $index) {
-      <a class="node" [style.--base]="i * 360 / pillar.tech.length + 'deg'" [href]="tech.docUrl" target="_blank"
-        rel="noopener noreferrer" [attr.aria-label]="tech.name + ' documentation'">
-        <span class="node-billboard">
-          <span class="node-face">
-            <img [src]="tech.logo" [alt]="tech.name" width="52" height="52" loading="lazy" decoding="async" />
-            <span class="node-name">{{ tech.name }}</span>
+        <a
+          class="node"
+          [style.--base]="pillar.offset + i * 360 / pillar.tech.length + 'deg'"
+          [href]="tech.docUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="tech.name + ' documentation'">
+          <span class="node-billboard">
+            <span class="node-face">
+              <img [src]="tech.logo" [alt]="tech.name" [class.dark-logo]="isDarkLogo(tech.name)" width="52" height="52" loading="lazy" decoding="async" />
+              <span class="node-name">{{ tech.name }}</span>
+            </span>
           </span>
-        </span>
-      </a>
+        </a>
       }
     </div>
   </div>

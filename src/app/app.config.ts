@@ -1,5 +1,5 @@
 import { ApplicationConfig } from '@angular/core';
-import { TitleStrategy, provideRouter, withInMemoryScrolling, withViewTransitions } from '@angular/router';
+import { TitleStrategy, provideRouter, withInMemoryScrolling } from '@angular/router';
 import { AppTitleStrategy } from './core/services/app-title-strategy';
 
 import { routes } from './app.routes';
@@ -16,8 +16,6 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(
       routes,
-      // Enable view transitions for smoother navigation
-      withViewTransitions(),
       // Optimize scroll restoration
       withInMemoryScrolling({
         scrollPositionRestoration: 'enabled',

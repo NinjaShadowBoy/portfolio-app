@@ -34,6 +34,8 @@ describe('ProjectsComponent', () => {
   let fixture: ComponentFixture<ProjectsComponent>;
   let component: ProjectsComponent;
   let http: HttpTestingController;
+  const alphaCover = 'https://example.com/alpha.jpg';
+  const betaCover = 'https://example.com/beta.jpg';
   const el = () => fixture.nativeElement as HTMLElement;
   const cardNames = () =>
     Array.from(el().querySelectorAll('app-project-card h3')).map((h) => h.textContent?.trim());
@@ -51,8 +53,8 @@ describe('ProjectsComponent', () => {
   async function loadProjects(): Promise<void> {
     fixture.detectChanges();
     http.expectOne((req) => req.url.endsWith('/projects')).flush([
-      makeProject({ id: 1, name: 'Alpha Shop', technologies: ['Angular'], featured: true }),
-      makeProject({ id: 2, name: 'Beta Board', description: 'a kanban board', technologies: ['React'] }),
+      makeProject({ id: 1, name: 'Alpha Shop', technologies: ['Angular'], featured: true, photoUrls: [alphaCover] }),
+      makeProject({ id: 2, name: 'Beta Board', description: 'a kanban board', technologies: ['React'], photoUrls: [betaCover] }),
     ]);
     await vi.advanceTimersByTimeAsync(300);
     fixture.detectChanges();
@@ -144,5 +146,28 @@ describe('ProjectsComponent', () => {
     expect(component.filters()).toEqual({ searchTerm: '', technologies: [], featured: false });
     expect(cardNames()).toEqual(['Alpha Shop', 'Beta Board']);
     expect(el().querySelector('.clear-filters')).toBeNull();
+  });
+
+  it('shows the selected project gallery at the top and updates the backdrop on hover/focus/click', async () => {
+    vi.useFakeTimers();
+    await loadProjects();
+    expect(component.backdropUrl()).toBe(alphaCover);
+    expect(el().querySelector('.project-showcase .showcase-title')?.textContent?.trim()).toBe('Alpha Shop');
+    expect(el().querySelector('.project-showcase app-carousel')).toBeTruthy();
+
+    const cards = el().querySelectorAll('app-project-card');
+    cards[1].dispatchEvent(new Event('mouseenter'));
+    fixture.detectChanges();
+    expect(component.backdropUrl()).toBe(betaCover);
+
+    // Clicking a project card puts its gallery in the top showcase.
+    (cards[1].querySelector('.card-link') as HTMLElement).click();
+    fixture.detectChanges();
+    expect(el().querySelector('.project-showcase .showcase-title')?.textContent?.trim()).toBe('Beta Board');
+
+    cards[1].dispatchEvent(new Event('focusin'));
+    fixture.detectChanges();
+    expect(component.backdropUrl()).toBe(betaCover);
+    expect(el().querySelector('.projects-backdrop')?.getAttribute('aria-hidden')).toBe('true');
   });
 });

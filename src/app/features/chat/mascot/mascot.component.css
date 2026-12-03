@@ -46,6 +46,7 @@
   background: var(--color-primary-500);
   color: var(--surface-base);
   box-shadow: var(--elevation-3);
+  transition: box-shadow var(--motion-duration-fast) var(--motion-ease-out);
 }
 
 .launch-plain:hover {

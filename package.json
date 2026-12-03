@@ -10,7 +10,7 @@
     "build": "bun run content:build && bun run ng:build",
     "build:staging": "bun run build --configuration=staging",
     "watch": "bun run build --watch --configuration development",
-    "serve": "node dist/portfolio-app/server/server.mjs",
+    "serve": "bun dist/portfolio-app/server/server.mjs",
     "test": "ng test",
     "test:ci": "ng test --watch=false",
     "test:content": "bun test scripts/build-content.spec.mjs",

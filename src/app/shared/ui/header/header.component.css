@@ -6,13 +6,13 @@
 
 .header-container {
   display: flex;
-  background: var(--gradient-primary);
+  background: var(--geo-header-bg);
   justify-content: center;
   width: 100%;
 }
 
 .header {
-  color: var(--text-inverse);
+  color: var(--geo-header-fg);
   padding: 2rem 0;
   position: relative;
   overflow: hidden;
@@ -41,7 +41,7 @@
 .header-content {
   position: relative;
   z-index: 1;
-  color: var(--text-inverse);
+  color: var(--geo-header-fg);
   min-width: 0;
 }
 
@@ -78,9 +78,10 @@
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.3);
   padding: 4px 6px;
-  border-radius: 6px;
+  border-radius: 0;
+  clip-path: var(--clip-chamfer-sm);
   cursor: pointer;
-  color: var(--text-inverse);
+  color: var(--geo-header-fg);
 }
 
 /*
@@ -112,13 +113,14 @@
 }
 
 .navigation a {
-  color: var(--text-inverse);
+  color: var(--geo-header-fg);
   text-decoration: none;
   padding: 0.8rem 1.6rem;
   font-weight: 500;
   position: relative;
   display: inline-block;
-  border-radius: 200px;
+  border-radius: 0;
+  clip-path: var(--clip-chamfer-sm);
 }
 
 /* Ensure text content is above pseudo-elements */
@@ -128,68 +130,11 @@
   z-index: 2;
 }
 
-/* Responsive design - Tablet */
-@media (max-width: 1024px) {
-  .header {
-    padding: 1.5rem;
-  }
-
-  .header-content .site-name {
-    font-size: 1.35rem;
-  }
-
-  .navigation a {
-    padding: 0.65rem 1.25rem;
-    font-size: 0.95rem;
-  }
-}
-
-/* Responsive design - Mobile */
+/* Responsive: <= 1023px collapses into the sticky bar + slide-in drawer below. */
 @media (max-width: 768px) {
-  .header {
-    padding: 0.75rem 1rem;
-    gap: 0.5rem;
-    align-items: center;
-  }
-
-  .header-content .site-name {
-    font-size: 1.1rem !important;
-  }
-
   .header-content .site-name {
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-
-  .navigation a {
-    padding: 0.6rem 1rem;
-    font-size: 0.9rem;
-    min-height: 44px;
-    /* Minimum touch target size */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-}
-
-/* Extra small mobile devices */
-@media (max-width: 480px) {
-  .header {
-    padding: 0.6rem 0.85rem;
-  }
-
-  .header-content .site-name {
-    font-size: 0.95rem !important;
-    line-height: 1.2;
-  }
-
-  .navigation ul {
-    gap: 0.5rem;
-  }
-
-  .navigation a {
-    padding: 0.55rem 0.85rem;
-    font-size: 0.85rem;
   }
 }
 
@@ -237,7 +182,7 @@
   height: 100dvh;
   width: min(88vw, 340px);
   box-sizing: border-box;
-  background: var(--gradient-primary);
+  background: var(--geo-header-bg);
   box-shadow: var(--elevation-4);
   z-index: 1001;
   transform: translate3d(calc(100% + 16px), 0, 0);
@@ -316,8 +261,9 @@
   padding: 0;
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 12px;
-  color: var(--text-inverse);
+  border-radius: 0;
+  clip-path: var(--clip-chamfer-sm);
+  color: var(--geo-header-fg);
   cursor: pointer;
 }
 
@@ -346,8 +292,9 @@
   align-items: center;
   min-height: 52px;
   padding: 0 1rem;
-  border-radius: 14px;
-  color: var(--text-inverse);
+  border-radius: 0;
+  clip-path: var(--clip-chamfer-sm);
+  color: var(--geo-header-fg);
   font-size: 1.125rem;
   font-weight: 500;
   text-decoration: none;
@@ -420,23 +367,9 @@
 /* Mobile Navigation Controls */
 .mobile-nav-controls {
   display: none;
-  /* Hidden by default, shown on mobile */
   align-items: center;
   gap: 0.5rem;
   justify-content: flex-end;
-}
-
-.mobile-login-indicator {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 0.35rem;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  cursor: pointer;
-  text-decoration: none;
 }
 
 /* Hide hamburger on desktop */
@@ -444,8 +377,8 @@
   display: none;
 }
 
-/* Collapse into hamburger around ~600px */
-@media (max-width: 600px) {
+/* Collapse into the hamburger and drawer below the desktop rail. */
+@media (max-width: 1023px) {
   .header {
     flex-direction: row;
     align-items: center;
@@ -515,7 +448,8 @@
     min-width: 44px;
     padding: 0 !important;
     gap: 4px;
-    border-radius: 12px;
+    border-radius: 0;
+  clip-path: var(--clip-chamfer-sm);
   }
 
   .hamburger span {
@@ -531,12 +465,15 @@
     height: 44px;
     min-height: 44px;
     padding: 0 0.6rem !important;
-    border-radius: 12px;
+    border-radius: 0;
+  clip-path: var(--clip-chamfer-sm);
     font-weight: 600;
   }
 
 
-  .desktop-nav {
+  .desktop-nav,
+  .menu-wheel,
+  .menu-wheel-fade {
     display: none !important;
   }
 }
@@ -553,8 +490,9 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.5rem 0.6rem !important;
-  border-radius: 200px;
-  color: var(--text-inverse);
+  border-radius: 0;
+  clip-path: var(--clip-chamfer-sm);
+  color: var(--geo-header-fg);
   font-size: 0.9rem;
   font-weight: 500;
   white-space: nowrap;
@@ -576,7 +514,7 @@
 }
 
 .user-name {
-  color: var(--text-inverse);
+  color: var(--geo-header-fg);
   font-weight: 500;
   max-width: 150px;
   overflow: hidden;
@@ -588,7 +526,8 @@
   flex: 1;
   min-width: 0;
   padding: 0.4rem 0.75rem 0.4rem 0.4rem !important;
-  border-radius: 14px;
+  border-radius: 0;
+  clip-path: var(--clip-chamfer-sm);
 }
 
 .drawer-top .user-info {
@@ -649,9 +588,10 @@
 .theme-toggle {
   background: transparent;
   border: 0;
-  color: var(--text-inverse);
+  color: var(--geo-header-fg);
   padding: 0;
-  border-radius: 200px;
+  border-radius: 0;
+  clip-path: var(--clip-chamfer-sm);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -677,7 +617,8 @@
   width: 72px;
   height: 34px;
   padding: 3px;
-  border-radius: 999px;
+  border-radius: 0;
+  clip-path: var(--clip-chamfer-sm);
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08)),
     rgba(4, 16, 40, 0.18);
@@ -725,7 +666,8 @@
   left: 4px;
   width: 32px;
   height: 26px;
-  border-radius: 999px;
+  border-radius: 0;
+  clip-path: var(--clip-chamfer-sm);
   background: rgba(255, 255, 255, 0.95);
   box-shadow:
     0 6px 14px rgba(0, 0, 0, 0.24),
@@ -774,9 +716,10 @@
 .lang-toggle {
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.3);
-  color: var(--text-inverse);
+  color: var(--geo-header-fg);
   padding: 0.6rem 1rem;
-  border-radius: 200px;
+  border-radius: 0;
+  clip-path: var(--clip-chamfer-sm);
   cursor: pointer;
   font-size: 0.95rem;
   font-weight: 600;
@@ -800,4 +743,284 @@
 
 .lang-toggle:active {
   transform: translateY(0);
+}
+
+/* =====================================================================
+ * CONSOLE MENU - large screens
+ * Fixed left rail, sharp angles, parallelogram glass slates.
+ * Home/End move the selection; arrows are pointer-aware in the app shell.
+ * Wheel/touch over the rail steps an endless strip turning toward the right.
+ * ===================================================================== */
+@media (min-width: 1024px) {
+  :host(.ui-console) {
+    display: block;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--menu-rail-width);
+    z-index: 800;
+    /* Allow the feathered glass mist to dissolve softly into the right pane. */
+    overflow: visible;
+    /* The sticky-on-phone slide-away never applies on the rail. */
+    top: 0 !important;
+    transition: none;
+  }
+
+  /* The drawer lives inside this stacking context; lift the rail when it opens. */
+  :host(.ui-console.menu-open) {
+    z-index: 1001;
+  }
+
+  :host(.ui-console) .header-container {
+    position: relative;
+    height: 100%;
+    justify-content: stretch;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    overflow: visible;
+  }
+
+  /* Soft continuous fade into the right pane using a pure gradient (no backdrop-filter
+     or mask-image over scrolling content, so compositor scrolling stays locked at 60/120fps). */
+  :host(.ui-console) .header-container::before {
+    content: '';
+    position: absolute;
+    inset: 0 -84px 0 0;
+    pointer-events: none;
+    z-index: 0;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--surface-base) 80%, transparent) 0%,
+      color-mix(in srgb, var(--surface-base) 54%, transparent) 44%,
+      color-mix(in srgb, var(--surface-base) 18%, transparent) 74%,
+      transparent 100%
+    );
+  }
+
+  :host(.ui-console) .header {
+    position: relative;
+    z-index: 1;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    height: 100%;
+    width: 100%;
+    max-width: none;
+    padding: 1.5rem 1rem;
+    gap: 1.35rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    color: var(--text-primary);
+    /* The rail blends into the page; no hard edge on its right. */
+    box-shadow: none;
+  }
+
+  :host(.ui-console) .header::before,
+  :host(.ui-console) .menu-wheel .link::before,
+  :host(.ui-console) .menu-wheel .link::after {
+    display: none;
+  }
+
+  :host(.ui-console) .header-content {
+    order: -1;
+    padding: 0.25rem 0.5rem 0.75rem;
+    color: var(--text-primary);
+  }
+
+  :host(.ui-console) .header-content .site-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    white-space: normal;
+    text-wrap: balance;
+    text-shadow: none;
+    line-height: 1.3;
+  }
+
+  :host(.ui-console) .header-content .nickname {
+    font-style: normal;
+    color: var(--text-accent);
+  }
+
+  :host(.ui-console) .navigation {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.9rem;
+    touch-action: none;
+  }
+
+  :host(.ui-console) .desktop-nav {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    margin-top: 0;
+    width: 100%;
+    gap: 0.45rem;
+  }
+
+  :host(.ui-console) .navigation li {
+    margin: 0;
+    width: 100%;
+    height: auto;
+  }
+
+  /* The mask lives here, not on .menu-wheel: a mask would flatten its 3D children. */
+  .menu-wheel-fade {
+    --reel-step: 48px;
+    width: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+    mask-size: 100% 100%;
+    -webkit-mask-size: 100% 100%;
+  }
+
+  .navigation .menu-wheel {
+    display: block;
+    position: relative;
+    width: calc(100% - 2.5rem);
+    margin-inline: 1.25rem;
+    height: calc(var(--reel-step) * 8);
+    perspective: var(--menu-perspective);
+    perspective-origin: 50% 50%;
+    pointer-events: none;
+  }
+
+  /* Integer height + integer negative margin avoids half-pixel subpixel blur,
+     and omitting permanent will-change/preserve-3d keeps glyphs vector-sharp. */
+  .menu-wheel .nav-blade {
+    --reel-angle: -15deg;
+    --reel-spin: -10deg;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 44px;
+    margin: -22px 0 0;
+    backface-visibility: hidden;
+    pointer-events: none;
+    transition: transform 360ms ease-out, opacity 360ms ease-out;
+  }
+
+  .menu-wheel .nav-blade::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--blade-skew);
+    right: 0;
+    clip-path: var(--blade-clip);
+    transform: translate(-4px, 5px);
+    background: var(--surface-raised);
+    border: 1px solid var(--glass-border);
+    opacity: 0.55;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* The rail is glass, not the blue gradient, so header chrome uses page text tokens. */
+  :host(.ui-console) .navigation a,
+  :host(.ui-console) .status-badge,
+  :host(.ui-console) .user-name,
+  :host(.ui-console) .theme-toggle,
+  :host(.ui-console) .lang-toggle,
+  :host(.ui-console) .ui-version-toggle {
+    color: var(--text-primary);
+  }
+
+  :host(.ui-console) .status-badge,
+  :host(.ui-console) .lang-toggle {
+    border-color: var(--border-default);
+  }
+
+  :host(.ui-console) .ui-version-toggle {
+    background: var(--geo-panel-bg);
+    border-color: var(--geo-hud-border);
+    padding: 0.5rem 0.95rem;
+    justify-content: flex-start;
+  }
+
+  :host(.ui-console) .ui-version-toggle:hover {
+    background: var(--surface-hover);
+    border-color: var(--color-primary-500);
+    color: var(--text-accent);
+  }
+
+  /* Parallelogram glass slate rendered at 1:1 native pixel scale when active. */
+  .menu-wheel .link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.65rem;
+    height: 44px;
+    box-sizing: border-box;
+    width: calc(100% - var(--blade-skew));
+    margin-left: var(--blade-skew);
+    padding: 0 1.25rem;
+    border-radius: 0;
+    border: 1px solid var(--geo-hud-border);
+    clip-path: var(--blade-clip);
+    background-color: color-mix(in srgb, var(--surface-raised) 90%, transparent);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: var(--elevation-2), inset 0 1px 0 color-mix(in srgb, var(--text-inverse) 16%, transparent);
+    pointer-events: auto;
+    font-size: 1.02rem;
+    font-weight: 600;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+    transition: background var(--motion-duration-fast) var(--motion-ease-expo),
+      color var(--motion-duration-fast) var(--motion-ease-expo),
+      border-color var(--motion-duration-fast) var(--motion-ease-expo),
+      box-shadow var(--motion-duration-fast) var(--motion-ease-expo);
+  }
+
+  .menu-wheel .nav-blade.distant .link {
+    pointer-events: none;
+  }
+
+  .menu-wheel .link:hover,
+  .menu-wheel .link:focus-visible {
+    background-color: var(--surface-hover);
+    border-color: var(--menu-active);
+  }
+
+  .menu-wheel .nav-blade.active .link,
+  .menu-wheel .link[aria-current="page"] {
+    background-color: var(--geo-blade-active-bg);
+    border-color: var(--geo-blade-active-bg);
+    color: var(--geo-blade-active-text);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    box-shadow: var(--shadow-primary);
+  }
+
+  /* clip-path cuts an outline ring, so focus draws an inset one instead. */
+  .menu-wheel .link:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--geo-gold), var(--elevation-2);
+  }
+
+  :host(.ui-console) .cv-download-n-theme-group,
+  :host(.ui-console) .lang-switch-item,
+  :host(.ui-console) .ui-version-item {
+    width: calc(100% - var(--blade-skew));
+    margin-left: var(--blade-skew);
+  }
+
+  :host(.ui-console) .hamburger {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .menu-wheel .nav-blade {
+    transition: none;
+  }
 }

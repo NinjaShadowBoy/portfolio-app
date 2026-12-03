@@ -19,6 +19,8 @@ import { ChatMessageComponent } from '../chat-message/chat-message.component';
 
 /** Desktop side-sheet width; the mascot and toasts read it from :root. */
 const PANE_WIDTH = 400;
+/** How close to the bottom (px) the log must be for streaming to keep following. */
+const FOLLOW_THRESHOLD = 48;
 
 /**
  * The assistant pane: a non-modal side sheet on desktop and a full-screen
@@ -67,6 +69,9 @@ export class ChatPaneComponent {
   private readonly logRef = viewChild<ElementRef<HTMLElement>>('log');
   private readonly dialogRef = viewChild<ElementRef<HTMLDialogElement>>('dialog');
   private wasStreaming = false;
+  /** Whether the log was at the bottom before the last update; set from scroll events. */
+  private following = true;
+  private lastCount = this.chat.messages().length;
 
   constructor() {
     if (isPlatformBrowser(this.platformId)) {
@@ -91,11 +96,17 @@ export class ChatPaneComponent {
     });
     afterNextRender(() => this.syncOpen());
 
-    // Keep the newest answer in view as it streams.
+    // Keep the newest answer in view as it streams, unless the visitor
+    // scrolled up to reread. A new message always jumps to the bottom.
     effect(() => {
-      for (const message of this.chat.messages()) void message.text.length;
+      // Every token replaces the array, so reading the signal is enough.
+      const count = this.chat.messages().length;
       const log = this.logRef()?.nativeElement;
-      if (log) log.scrollTop = log.scrollHeight;
+      const added = count > this.lastCount;
+      this.lastCount = count;
+      if (!log || !(added || this.following)) return;
+      log.scrollTop = log.scrollHeight;
+      this.following = true;
     });
 
     // Announce only the finished reply, never every token.
@@ -113,6 +124,11 @@ export class ChatPaneComponent {
     this.destroyRef.onDestroy(() =>
       this.document.documentElement.style.removeProperty('--chat-pane-width'),
     );
+  }
+
+  protected onLogScroll(event: Event): void {
+    const log = event.target as HTMLElement;
+    this.following = log.scrollHeight - log.scrollTop - log.clientHeight <= FOLLOW_THRESHOLD;
   }
 
   protected close(): void {
