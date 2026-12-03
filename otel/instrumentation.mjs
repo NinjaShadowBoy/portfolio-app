@@ -2,9 +2,9 @@
 //
 // Loaded ahead of the app with `node --import ./otel/instrumentation.mjs`, so
 // the http instrumentation is in place before server.mjs imports node:http.
-// Exports go over OTLP/HTTP to OTEL_EXPORTER_OTLP_ENDPOINT (the SigNoz
-// collector in production). Without that variable this file does nothing,
-// so `bun run serve` locally stays quiet.
+// Exports go over OTLP/HTTP to OTEL_EXPORTER_OTLP_ENDPOINT when set.
+// Without that variable this file does nothing, so `bun run serve` locally
+// stays quiet.
 //
 // Express is bundled into server.mjs rather than imported from node_modules,
 // so the express instrumentation never sees it: expect one HTTP server span
@@ -42,9 +42,8 @@ if (endpoint) {
   ]);
 
   const sdk = new NodeSDK({
-    // Both spellings of the environment attribute: the current semconv name
-    // and the older deployment.environment that SigNoz's span metrics key
-    // on to split production from staging.
+    // Emit both the current semconv name and legacy deployment.environment
+    // so downstream collectors can split production from staging.
     resource: resourceFromAttributes({
       [ATTR_SERVICE_NAME]: process.env['OTEL_SERVICE_NAME'] || 'portfolio-frontend',
       [ATTR_SERVICE_VERSION]: process.env['APP_VERSION'] || 'dev',
